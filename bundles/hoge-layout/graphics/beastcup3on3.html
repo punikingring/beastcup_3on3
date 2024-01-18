@@ -6,13 +6,13 @@
   </head>
   <body>
     <div class="image-container">
-      <img src="http://localhost:9090/assets/hoge-layout/images/Sample_0107_2.png">
-      <img id="red-r" src="http://localhost:9090/assets/hoge-layout/images/Red_R.png" class="overlay-image"/>
-      <img id="red-c" src="http://localhost:9090/assets/hoge-layout/images/Red_C.png" class="overlay-image"/>
-      <img id="red-l" src="http://localhost:9090/assets/hoge-layout/images/Red_L.png" class="overlay-image"/>
-      <img id="blue-r" src="http://localhost:9090/assets/hoge-layout/images/Blue_R.png" class="overlay-image"/>
-      <img id="blue-c" src="http://localhost:9090/assets/hoge-layout/images/Blue_C.png" class="overlay-image"/>
-      <img id="blue-l" src="http://localhost:9090/assets/hoge-layout/images/Blue_L.png" class="overlay-image"/>
+      <img src="./images/Sample_0107_2.png">
+      <img id="red-r" src="./images/Red_R.png" class="overlay-image"/>
+      <img id="red-c" src="./images/Red_C.png" class="overlay-image"/>
+      <img id="red-l" src="./images/Red_L.png" class="overlay-image"/>
+      <img id="blue-r" src="./images/Blue_R.png" class="overlay-image"/>
+      <img id="blue-c" src="./images/Blue_C.png" class="overlay-image"/>
+      <img id="blue-l" src="./images/Blue_L.png" class="overlay-image"/>
     </div>
       
     <div class="text-overlay">
@@ -27,20 +27,6 @@
     </div>
     
     <script type="text/javascript">
-      //Localhost number
-      //☆------------------------☆　入力箇所　☆------------------------☆
-      const localhost_id = "http://192.168.1.21:9090/";
-      let images =  document.querySelectorAll('.image-container img');
-      //Localhost or IP address
-      if(Window.location.hostname === "localhost"){
-        none;
-      }else{
-        images.forEach(function(img) {
-          img.src = img.src.replace("http://localhost:9090", localhost_id);
-        });
-      }
-
-
       // Function Replicant(ChangeText)
       //---Player & Team Name---
       nodecg.Replicant("red-team").on("change", (newValue, oldValue) => {
