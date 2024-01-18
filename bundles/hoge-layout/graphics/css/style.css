@@ -1,0 +1,87 @@
+/*---Font Setting---*/
+@font-face {
+  font-family: 'otf_bold';
+  src: url('../font/A-OTF-SHINGOPRO-BOLD.OTF') format('opentype');
+}
+
+@font-face {
+  font-family: 'otf_heavy';
+  src: url('../font/A-OTF-SHINGOPRO-HEAVY.OTF') format('opentype');
+}
+
+/*---Image Setting---*/
+.image-container {
+    display: inline-block; /* または必要に応じて他の表示方法を選択 */
+}
+
+.image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* 画像のサイズを調整 */
+    height: 100%;
+}
+
+.overlay-image {
+  z-index: 1; /* この画像が上に来るようにする */
+  opacity: 0.75; /* 透明度を50%に設定 */
+}
+/*---black out---*/
+#red-r {display: none;}
+#red-c {display: none;}
+#red-l {display: none;}
+#blue-r {display: none;}
+#blue-c {display: none;}
+#blue-l {display: none;}
+
+/*---Text Setting---*/
+.text-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: white; /* テキストの色 */
+    display: flex;
+    align-items: center; /* 垂直中央揃え */
+    justify-content: center; /* 水平中央揃え */
+}
+
+.team-name {
+  color: white;
+  font-size: 28px;
+  font-family: 'otf_heavy', sans-serif;
+  text-align: center;
+  width: 450px; /* 幅を指定 */
+  margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
+  overflow: hidden; /* 余分なテキストを隠す */
+  white-space: nowrap; /* テキストを一行に保つ */
+  text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
+  position: absolute; /* 絶対位置指定 */
+  top: -5px; /* 上から10pxの位置 */
+}
+
+#red-team {left: 270px; }
+#blue-team {right: 270px; }
+
+.player {
+  /* 全プレイヤー共通のスタイル */
+  color: white; 
+  font-size: 18px; 
+  font-family: 'otf_bold', sans-serif;
+  text-align: center;
+  width: 250px; /* 幅を指定 */
+  margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
+  overflow: hidden; /* 余分なテキストを隠す */
+  white-space: nowrap; /* テキストを一行に保つ */
+  text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
+  position: absolute; /* 絶対位置指定 */
+  bottom: 10px; 
+}
+
+#player1 {left: 590px; }
+#player2 {left: 300px; }
+#player3 {left: 20px; }
+#player4 {right: 590px; }
+#player5 {right: 300px; }
+#player6 {right: 20px; }

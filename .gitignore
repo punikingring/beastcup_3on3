@@ -1,0 +1,10 @@
+nodeCG_tutorial/bundles/hoge-layout/shared/
+
+nodeCG_tutorial/bundles/hoge-layout/node_modules/
+
+nodeCG_tutorial/dist
+
+nodeCG_tutorial/build
+
+nodeCG_tutorial/node_modules
+node_modules

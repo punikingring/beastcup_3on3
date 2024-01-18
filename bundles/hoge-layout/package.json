@@ -1,0 +1,47 @@
+{
+  "name": "hoge-layout",
+  "version": "2.2.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "nodecg": {
+    "compatibleRange": "^2.2.0",
+    "dashboardPanels": [
+      {
+        "name": "input",
+        "title": "BeastCup3on3 Input",
+        "width": 5,
+        "file": "manual_input.html",
+        "workspace": "workspace"
+      }
+    ],
+    "graphics": [
+      {
+        "file": "beastcup3on3.html",
+        "width": "1920",
+        "height": "1080"
+      }
+    ],
+    "assetCategories": [
+      {
+        "name": "images",
+        "title": "images",
+        "allowedTypes": [
+          "jpg",
+          "jpeg",
+          "gif",
+          "png"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "csv-parser": "^3.0.0",
+    "googleapis": "^130.0.0"
+  }
+}

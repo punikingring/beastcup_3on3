@@ -1,0 +1,49 @@
+
+/*---Google Sheet---
+const { google } = require('googleapis');
+
+async function getSpreadsheetData() {
+    // 認証
+    const auth = new google.auth.GoogleAuth({
+        keyFile: 'C:/Users/R.K/PycharmProjects/myfirstproject-407908-ce14ffdfcdac.json', // サービスアカウントキーへのパス
+        scopes: ['https://www.googleapis.com/auth/spreadsheets.readonly'],
+    });
+    /*
+    認証情報を設定
+    scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
+    creds = ServiceAccountCredentials.from_json_keyfile_name(r"C:\Users\R.K\PycharmProjects\myfirstproject-407908"
+                                                             r"-ce14ffdfcdac.json", scope)
+    
+    const sheets = google.sheets({ version: 'v4', auth });
+
+    // スプレッドシートIDと範囲を指定
+    const spreadsheetId = '1FsE9NxlY2IebdMTqMpGH8FSUmipzA5J7n2-K-wTtk3Q';
+    const range = '無差別en!A1:J148'; // 例: Sheet1のA1からZ100まで
+
+    // データ取得
+    const response = await sheets.spreadsheets.values.get({
+        spreadsheetId,
+        range,
+    });
+
+    const rows = response.data.values;
+    if (!rows.length) {
+        return 'No data found.';
+    }
+
+    // データをオブジェクトの配列に変換
+    const headers = rows[0];
+    const data = rows.slice(1).map(row => {
+        let obj = {};
+        headers.forEach((header, index) => {
+            obj[header] = row[index];
+        });
+        return obj;
+    });
+
+    return data;
+
+
+getSpreadsheetData().then(data => console.log(data)).catch(error => console.error('Error: ', error));
+}
+*/

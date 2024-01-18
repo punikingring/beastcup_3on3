@@ -1,0 +1,67 @@
+@.HTMLの「チーム名」「選手名」をJSで変更できる変数にする（計8コ）
+@・DashboardにチームID検索できるようにする
+・Challongeでどのような入力でトナメを作っているのか
+@・チームをどのように検索するか
+    --　Challongeのトナメから得られる情報とスプシを紐づけられると、当日トナメを見てチーム検索ができる
+        --　ID管理（文字化け等を避けるためチーム名でなく
+・負けたプレイヤーをブラックアウト
+@・先鋒は事前にわかるため位置を固定
+@・当日うまくいかなかったように手入力もできるようにしておく
+＠・スプシから必要な情報を引っ張ってこれるのか検証
+@・教えてもらったVsCodeツールを導入
+・GoogleAPIをノートPC用にJsonファイルをダウンロードする必要がある（デスクトップのJsonを複製しても使えるのか？
+@・スプシのカラム名を英名に変える
+@・スプシのデータをローカルファイルに保存して呼び出せるようにする（CSV,jsonに読み込む必要がある、UTF-8を指定したりエンコーディングに気をつける
+・後で見変えやすいように処理の構成図を描く
+・GithubにPush
+・DashboardのHTMLにボタンを作り敗けオーバーレイを適応する
+    →　IDを別々にするがどのボタンを押しても走る関数は同じにする
+        →　引数でIDを渡すことでJsファイル側で識別してcssの表示を変える
+            →　Replicantを使用してExtension-Dashboard-Graphicsの連携を取る
+                →　Da（ボタン）→　Ex（ボタンを識別してReplicantを変更） →　Gr（Replicantの変更を察知してstyleを変更）
+＠・Index、manual、lose_buttonのコメントアウト部分（☆）を修正する
+    →　コメントアウトの部分を開放するとcsvの方がうまく回らないのを修正（原因不明
+
+Dashboard機能
+@・チーム検索
+・選手のブラックアウト
+@・各テキスト手入力機能
+
+必要な環境
+・Node.js＆NodeCG環境（Gitでインストール可能？）
+・各種ライブラリ（csv読み込み、、、
+・CSV
+
+質問
+・フォーム回答スプシの情報分別は手動で行っているのか
+
+次回課題
+・フォームのキャラ入力は手打ちではなく選択肢にする（回答に統一性を持たせるため
+・3on3の場合は（Master以上/以下）で分けるでいいと思う
+・SendMessageで配列を送れるようにする（配列ではなく変数だと変数分、関数を書く必要がある
+・dashboard/graphicsフォルダのHTMLからcssやjsを呼び出す時、別のディレクトリだとうまくいかない（同ディレクトリであれば子ディレクトリに収納可能）
+・node.jsにおいてサーバーとブラウザで実行できる内容が異なることを理解する
+
+メモ
+・Bundle内で使用するライブラリなどはそのBundleのpackage.jsonに読み込む必要がある　→　Bundlesディレクトリに移動してnmpコマンドでインストールする
+・↑　Node.jsで起動するときは全体のpackage.jsonにいれる必要がある？　→　ターミナルでBundles内のjsファイルを利用する時にBundles内に必要か？
+・dashboard/graphicsフォルダのHTMLからcssやjsを呼び出す時、同じディレクトリ内にファイルを置く必要がる
+・ブラウザでうまく動かない原因　以下引用
+”提供されたエラーメッセージに基づいて、この問題はブラウザ環境でNode.js固有のコード（require や process など）を使用しようとしていることが原因で発生しているようです。
+ブラウザはNode.jsのモジュールシステム（require）やNode.js固有のグローバルオブジェクト（process）をサポートしていません。”
+・extension使い方　→　Bundleのpackage.jsonで  "main": "index.js",と義されているため「index.js」に関数を置く必要性あり
+・サーバーサイドで処理が必要な場合（ライブラリの使用、DBの使用など）SendMessageとListenMessageを使う
+・ブラウザで完結する場合はReplicantでおっけい
+・（注）index.jsのモジュールExportについて
+    →　module.exports = function (nodecg) ｛　｝　これを1つのファイルに複数書くと、最後に書いたものが上書きされて1つしか適応されない
+        →　複数のmoduleをrequireしたい場合は、１つのmodule.exports = function (nodecg) ｛　｝の中に書き込む
+
+---GoogleAPIの使用方法---
+1　GoogleCloudConsoleでプロジェクトを作る（既存プロジェクトがあればJsonファイルを使いまわし可能）
+2　各言語のauth設定でJsonファイルのパスを指定
+3　使用するスプレッドシートの共有にサービスアカウントを追加（通常のメールアドレスと異なるため注意（例）kwd3dcg-gmail-com@myfirstproject-407908.iam.gserviceaccount.com）
+4　スプレッドシートのIDを読み込ませる
+5　読み込むスプレッドシートの範囲を指定（ 'シート名!開始セル:終了セル’　このような形式）
+
+Form ?
+<!--<form onsubmit="return serach_team(document.getElementById('red-team-id').value, document.getElementById('blue-team-id').value);">-->
