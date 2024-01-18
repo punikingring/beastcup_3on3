@@ -20,6 +20,7 @@ module.exports.serach_teamfunction = function (nodecg) {
         const results = [];
         
         //--- csv file path ---
+        //☆------------------------☆　入力箇所　☆------------------------☆
         fs.createReadStream("C:\\Users\\R.K\\Downloads\\BC3on3_db_240118.csv")
         .pipe(csv())
         .on('data', (data) => results.push(data))

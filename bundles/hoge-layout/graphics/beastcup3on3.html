@@ -27,6 +27,20 @@
     </div>
     
     <script type="text/javascript">
+      //Localhost number
+      //☆------------------------☆　入力箇所　☆------------------------☆
+      const localhost_id = "http://192.168.1.21:9090/";
+      let images =  document.querySelectorAll('.image-container img');
+      //Localhost or IP address
+      if(Window.location.hostname === "localhost"){
+        none;
+      }else{
+        images.forEach(function(img) {
+          img.src = img.src.replace("http://localhost:9090", localhost_id);
+        });
+      }
+
+
       // Function Replicant(ChangeText)
       //---Player & Team Name---
       nodecg.Replicant("red-team").on("change", (newValue, oldValue) => {
