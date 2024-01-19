@@ -11,66 +11,71 @@
 
 /*---Image Setting---*/
 .image-container {
-    display: inline-block; /* または必要に応じて他の表示方法を選択 */
+    display: inline-block;
 }
 
 .image-container img {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%; /* 画像のサイズを調整 */
+    width: 100%;
     height: 100%;
 }
 
 .overlay-image {
-  z-index: 1; /* この画像が上に来るようにする */
-  opacity: 0.75; /* 透明度を50%に設定 */
+  z-index: 1; /* 画像が上に来るようにする */
+  opacity: 0.75;
 }
-/*---black out---*/
-#red-r {display: none;}
-#red-c {display: none;}
-#red-l {display: none;}
-#blue-r {display: none;}
-#blue-c {display: none;}
-#blue-l {display: none;}
 
-/*---Text Setting---*/
+/*--- fade out in ---*/
+.red-r {transition: opacity 1s ease-in-out;}
+.red-c {transition: opacity 1s ease-in-out;}
+.red-l {transition: opacity 1s ease-in-out;}
+.blue-r {transition: opacity 1s ease-in-out;}
+.blue-c {transition: opacity 1s ease-in-out;}
+.blue-l {transition: opacity 1s ease-in-out;}
+
+.visible {
+  opacity: 0;
+}
+
+/*--- Text Setting ---*/
 .text-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
-    color: white; /* テキストの色 */
+    color: white; 
     display: flex;
     align-items: center; /* 垂直中央揃え */
     justify-content: center; /* 水平中央揃え */
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+.visible-text {
+    opacity: 0;
 }
 
 .team-name {
-  color: white;
   font-size: 28px;
   font-family: 'otf_heavy', sans-serif;
   text-align: center;
-  width: 450px; /* 幅を指定 */
+  width: 450px; 
   margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
   overflow: hidden; /* 余分なテキストを隠す */
   white-space: nowrap; /* テキストを一行に保つ */
   text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
   position: absolute; /* 絶対位置指定 */
-  top: -5px; /* 上から10pxの位置 */
+  top: -5px; 
 }
 
 #red-team {left: 270px; }
 #blue-team {right: 270px; }
 
+/* 全プレイヤー共通のスタイル */
 .player {
-  /* 全プレイヤー共通のスタイル */
-  color: white; 
   font-size: 18px; 
   font-family: 'otf_bold', sans-serif;
   text-align: center;
-  width: 250px; /* 幅を指定 */
+  width: 250px; 
   margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
   overflow: hidden; /* 余分なテキストを隠す */
   white-space: nowrap; /* テキストを一行に保つ */

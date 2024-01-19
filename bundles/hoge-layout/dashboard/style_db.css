@@ -1,0 +1,107 @@
+.lose-button {
+    width: 80px;
+    height: 40px;
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+    margin: 2px;
+    background-color: transparent; /* 背景を透明に設定 */
+}
+#b-red-l, #b-red-c, #b-red-r{
+    border: 2px solid #ff2020; /* 黒い縁を設定 */
+    /*background-color: #ff8585;*/
+}
+#b-red-l:hover, #b-red-c:hover, #b-red-r:hover{
+    background-color: #ff2020;
+}
+#b-blue-l, #b-blue-c, #b-blue-r{
+    border: 2px solid rgb(48, 48, 255);; /* 黒い縁を設定 
+    background-color: #7f94ff;*/
+}
+#b-blue-l:hover, #b-blue-c:hover, #b-blue-r:hover{
+    background-color: rgb(48, 48, 255);
+}
+#b-reset{
+    border: 2px solid black; /* 黒い縁を設定 */
+    background-color: transparent; /* 背景を透明に設定 */
+    color: rgb(255, 255, 255); /* テキストの色を設定 */
+    padding: 10px 20px; /* パディングを設定 */
+    text-align: center; /* テキストを中央揃えに設定 */
+    text-decoration: none; /* テキストの下線を無効化 */
+    display: inline-block; /* インラインブロックとして表示 */
+    font-size: 16px; /* フォントサイズを設定 */
+    margin: 4px 2px; /* マージンを設定 */
+    cursor: pointer; /* カーソルをポインタに設定 */
+}
+#b-reset:hover{
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* 全体のスタイル */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 0.5;
+    padding: 20px;
+    color: white;
+}
+
+/* フォームと入力フィールドのスタイリング */
+form {
+    margin-bottom: 10px;
+}
+
+input[type="text"], input[type="number"] {
+    margin: 5px 10px;
+    padding: 10px;
+    width: 10%;
+}
+
+input[type="text"], input[type="number"] {
+    border: 2px solid black; /* 黒い縁を設定 */
+    background-color: transparent; /* 背景を透明に設定 */
+    color: white; /* テキストの色を設定 */
+    padding: 10px 20px; /* パディングを設定 */
+    text-align: center; /* テキストを中央揃えに設定 */
+    text-decoration: none; /* テキストの下線を無効化 */
+    display: inline-block; /* インラインブロックとして表示 */
+    font-size: 16px; /* フォントサイズを設定 */
+    margin: 4px 2px; /* マージンを設定 */
+    cursor: pointer; /* カーソルをポインタに設定 */
+    width: 10%;
+}
+
+input[type="submit"] {
+    border: 2px solid black; /* 黒い縁を設定 */
+    background-color: transparent; /* 背景を透明に設定 */
+    color: white; /* テキストの色を設定 */
+    padding: 10px 20px; /* パディングを設定 */
+    text-align: center; /* テキストを中央揃えに設定 */
+    text-decoration: none; /* テキストの下線を無効化 */
+    display: inline-block; /* インラインブロックとして表示 */
+    font-size: 16px; /* フォントサイズを設定 */
+    margin: 4px 2px; /* マージンを設定 */
+    cursor: pointer; /* カーソルをポインタに設定 */
+}
+
+input[type="submit"]:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.accordion {
+    border: 2px solid black; /* 黒い縁を設定 */
+    background-color: transparent; /* 背景を透明に設定 */
+    color: white; /* テキストの色を設定 */
+    padding: 10px 20px; /* パディングを設定 */
+    text-align: center; /* テキストを中央揃えに設定 */
+    text-decoration: none; /* テキストの下線を無効化 */
+    display: inline-block; /* インラインブロックとして表示 */
+    font-size: 16px; /* フォントサイズを設定 */
+    margin: 4px 2px; /* マージンを設定 */
+    cursor: pointer; /* カーソルをポインタに設定 */
+}
+.panel {
+    display: none; 
+}

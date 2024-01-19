@@ -5,67 +5,41 @@
     <meta lang="ja" />
     <title>manual input</title>
     <script src="/nodecg-api.min.js"></script>
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css">
-    <style>
-        .lose-button {
-            width: 80px;
-            height: 40px;
-            color: white;
-            font-size: 16px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
-            transition: background-color 0.3s;
-        }
-        #b-red-l, #b-red-c, #b-red-r{
-            background-color: #f75454;
-        }
-        #b-red-l:hover, #b-red-c:hover, #b-red-r:hover{
-            background-color: #ff0202;
-        }
-        #b-blue-l, #b-blue-c, #b-blue-r{
-            background-color: #3859ff;
-        }
-        #b-blue-l:hover, #b-blue-c:hover, #b-blue-r:hover{
-            background-color: rgb(0, 81, 255);
-        }/**/
-    </style>
+    <link rel="stylesheet" href="./style_db.css" />
 </head>
 <body>
     <!-- Auto Input -->
-    <h3>Auto Input</h3> 
+    <h3>Auto</h3> 
     <form id="auto-input">
-        RedTeam
+        Red
         <input type="number" id="red-team-id"></input>
-        BlueTeam
+        Blue
         <input type="number" id="blue-team-id"></input>
-        <input type="submit" value="検索" />
+        <input type="submit" value="Input " />
     </form>
     <div id="response"></div>
-    <hr>
     <!-- Manual Input -->
-    <h3>Manual Input</h3>
+    <button class="accordion">Manual🔻</button>
+    <div class="panel">
+    <h3>Manual</h3>
     <form onsubmit="return updateTelop_manual();">
-        RedTeam
+        Red
         <input type="text" id="red-team"></input>
         <br>
-        1 <input type="text" id="player1"></input>
+        1 <input type="text" id="player3"></input>
         2 <input type="text" id="player2"></input>
-        3 <input type="text" id="player3"></input>
+        3 <input type="text" id="player1"></input>
         <br>
-        <br>
-        BlueTeam
+        Blue
         <input type="text" id="blue-team"></input>
         <br>
         1 <input type="text" id="player4"></input>
         2 <input type="text" id="player5"></input>
         3 <input type="text" id="player6"></input>
         <br>
-        <br>
-        <input type="submit" value="更新" />
+        <input type="submit" value="Update" />
     </form>
+    </div>
     <hr>
     <!-- Manual Input -->
     <h3>Black Out</h3>
@@ -74,8 +48,8 @@
     <button class="lose-button"id="b-red-r"></button>
     <button class="lose-button"id="b-blue-l"></button>
     <button class="lose-button"id="b-blue-c"></button>
-    <button class="lose-button"id="b-blue-r"></button>
-    <button class="lose-button"id="b-reset">reset</button>
+    <button class="lose-button"id="b-blue-r"></button><br>
+    <button class="lose-button"id="b-reset">Reset </button>
 <script type="text/javascript">
 //SendMessage（client <---> server)
 //---lose button---
@@ -145,10 +119,21 @@ function updateTelop_manual() {
 
     return false;
 }
-</script>
 
-<!-- Bootstrap Bundle with Popper -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+var acc = document.getElementsByClassName("accordion");
+for (var i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+
+</script>
 
 </body>
 </html>

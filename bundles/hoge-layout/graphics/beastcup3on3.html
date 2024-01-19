@@ -6,31 +6,37 @@
   </head>
   <body>
     <div class="image-container">
-      <img src="./images/Sample_0107_2.png">
-      <img id="red-r" src="./images/Red_R.png" class="overlay-image"/>
-      <img id="red-c" src="./images/Red_C.png" class="overlay-image"/>
-      <img id="red-l" src="./images/Red_L.png" class="overlay-image"/>
-      <img id="blue-r" src="./images/Blue_R.png" class="overlay-image"/>
-      <img id="blue-c" src="./images/Blue_C.png" class="overlay-image"/>
-      <img id="blue-l" src="./images/Blue_L.png" class="overlay-image"/>
+      <img src="./images/VS.png">
+      <img id="red-r" src="./images/Red_R.png" class="overlay-image red-r"/>
+      <img id="red-c" src="./images/Red_C.png" class="overlay-image red-c"/>
+      <img id="red-l" src="./images/Red_L.png" class="overlay-image red-l"/>
+      <img id="blue-r" src="./images/Blue_R.png" class="overlay-image blue-r"/>
+      <img id="blue-c" src="./images/Blue_C.png" class="overlay-image blue-c"/>
+      <img id="blue-l" src="./images/Blue_L.png" class="overlay-image blue-l"/>
     </div>
       
     <div class="text-overlay">
-      <div class="team-name" id="red-team">Red Team</div>
-      <div class="team-name" id="blue-team">Blue Team</div>
-      <div class="player" id="player1">player1</div>
-      <div class="player" id="player2">player2</div>
-      <div class="player" id="player3">player3</div>
-      <div class="player" id="player4">player4</div>
-      <div class="player" id="player5">player5</div>
-      <div class="player" id="player6">player6</div>
+      <div class="team-name red-team" id="red-team">Red Team</div>
+      <div class="team-name blue-team" id="blue-team">Blue Team</div>
+      <div class="player player1" id="player1">player1</div>
+      <div class="player player2" id="player2">player2</div>
+      <div class="player player3" id="player3">player3</div>
+      <div class="player player4" id="player4">player4</div>
+      <div class="player player5" id="player5">player5</div>
+      <div class="player player6" id="player6">player6</div>
     </div>
     
     <script type="text/javascript">
-      // Function Replicant(ChangeText)
-      //---Player & Team Name---
+      //--- Change Player & Team Name ---
       nodecg.Replicant("red-team").on("change", (newValue, oldValue) => {
         document.getElementById("red-team").innerText = newValue;
+      //--- Fade in Player & Team Name ---
+        let texts = document.getElementsByClassName("text-overlay");
+        for (let i = 0; i < texts.length; i++) {
+          if(texts[i].classList.contains('visible-text')){
+            texts[i].classList.remove('visible-text');
+          }
+        }
       });
       nodecg.Replicant("blue-team").on("change", (newValue, oldValue) => {
         document.getElementById("blue-team").innerText = newValue;
@@ -57,44 +63,51 @@
       //--- apply black---
       nodecg.Replicant("b-red-l").on("change", (newValue, oldValue) => {
         let element = document.getElementById("red-l");
-        shift_style_display(element);
+        fade_in_out(element);
       });
       nodecg.Replicant("b-red-c").on("change", (newValue, oldValue) => {
         let element = document.getElementById("red-c");
-        shift_style_display(element);
+        fade_in_out(element);
       });
       nodecg.Replicant("b-red-r").on("change", (newValue, oldValue) => {
         let element = document.getElementById("red-r");
-        shift_style_display(element);
+        fade_in_out(element);
       });
       nodecg.Replicant("b-blue-l").on("change", (newValue, oldValue) => {
         let element = document.getElementById("blue-l");
-        shift_style_display(element);
+        fade_in_out(element);
       });
       nodecg.Replicant("b-blue-c").on("change", (newValue, oldValue) => {
         let element = document.getElementById("blue-c");
-        shift_style_display(element);
+        fade_in_out(element);
       });
       nodecg.Replicant("b-blue-r").on("change", (newValue, oldValue) => {
         let element = document.getElementById("blue-r");
-        shift_style_display(element);
+        fade_in_out(element);
       });
+
       //---reset---
       nodecg.Replicant("b-reset").on("change", (newValue, oldValue) => {
+        //--- Fade out lose cover ---
         let elements = document.getElementsByClassName("overlay-image");
         for (let i = 0; i < elements.length; i++) {
-            elements[i].style.display = "none";
+            elements[i].classList.add('visible');
+        }
+        //--- Fade out Player & Team Name ---
+        let texts = document.getElementsByClassName("text-overlay");
+        for (let i = 0; i < texts.length; i++) {
+          if(!texts[i].classList.contains('visible-text')){
+            texts[i].classList.add('visible-text');
+          }
         }
       });
 
-      //---element none <--> block function---
-      function shift_style_display(element){
-        if(element){
-          if(element.style.display === "none"){
-            element.style.display = "block";
-          }else{
-            element.style.display = "none";
-          }
+      //---fade in <--> out function---
+      function fade_in_out(lost_player){
+        if(lost_player.classList.contains('visible')){
+          lost_player.classList.remove('visible');
+        }else{
+          lost_player.classList.add('visible');
         }
       }
 

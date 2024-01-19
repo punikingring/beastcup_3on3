@@ -14,7 +14,7 @@
     "dashboardPanels": [
       {
         "name": "input",
-        "title": "BeastCup3on3 Input",
+        "title": "BeastCup3on3",
         "width": 5,
         "file": "manual_input.html",
         "workspace": "workspace"
