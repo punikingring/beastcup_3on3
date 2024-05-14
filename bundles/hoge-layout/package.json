@@ -43,5 +43,8 @@
   "dependencies": {
     "csv-parser": "^3.0.0",
     "googleapis": "^130.0.0"
+  },
+  "devDependencies": {
+    "@types/react-dom": "^18.2.19"
   }
 }

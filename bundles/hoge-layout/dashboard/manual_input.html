@@ -13,6 +13,7 @@
     <form id="auto-input">
         Red
         <input type="number" id="red-team-id"></input>
+        <button type="button" class="SideChange-button"id="SideChange">←→</button>
         Blue
         <input type="number" id="blue-team-id"></input>
         <input type="submit" value="Input " />
@@ -52,6 +53,16 @@
     <button class="lose-button"id="b-reset">Reset </button>
 <script type="text/javascript">
 //SendMessage（client <---> server)
+//---side change ---
+document.addEventListener("DOMContentLoaded",function(){
+    let sidechangeButton = document.getElementById("SideChange");
+    sidechangeButton.addEventListener("click", () =>{
+        let redTeamNo = document.getElementById("red-team-id").value;
+        let blueTeamNo = document.getElementById("blue-team-id").value;
+        document.getElementById("red-team-id").value = blueTeamNo;
+        document.getElementById("blue-team-id").value = redTeamNo;
+    });
+});
 //---lose button---
 let loseButtons = document.getElementsByClassName('lose-button');
 for (let i = 0; i <loseButtons.length; i++){

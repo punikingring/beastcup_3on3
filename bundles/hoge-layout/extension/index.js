@@ -7,6 +7,8 @@ module.exports = function (nodecg) {
     search_teamModule.serach_teamfunction(nodecg);
 };
 
+console.log("js!");
+
 /*☆このように複数module.export書くと下に書いたものに上書きされる
 module.exports = function (nodecg) {
     const lose_buttonModule = require("./lose_button");
