@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta lang="ja" />
+    <title>manual input</title>
+    <script src="/nodecg-api.min.js"></script>
+    <link rel="stylesheet" href="./style_db.css" />
+</head>
+<body>
+    <!-- Auto Input -->
+    <h3>Auto</h3> 
+    <form id="auto-input">
+        Red
+        <input type="number" id="red-team-id"></input>
+        <button type="button" class="SideChange-button"id="SideChange">←→</button>
+        Blue
+        <input type="number" id="blue-team-id"></input>
+        <input type="submit" value="Input " />
+    </form>
+    <hr>
+    <!-- Manual Input -->
+    <h3>Black Out</h3>
+    <button class="lose-button"id="b-red-l"></button>
+    <button class="lose-button"id="b-blue-l"></button><br>
+    <button class="lose-button"id="b-red-c"></button>
+    <button class="lose-button"id="b-blue-c"></button><br>
+    <button class="lose-button"id="b-reset">Reset </button>
+<script type="text/javascript">
+//SendMessage（client <---> server)
+//---side change ---
+document.addEventListener("DOMContentLoaded",function(){
+    let sidechangeButton = document.getElementById("SideChange");
+    sidechangeButton.addEventListener("click", () =>{
+        let redTeamNo = document.getElementById("red-team-id").value;
+        let blueTeamNo = document.getElementById("blue-team-id").value;
+        document.getElementById("red-team-id").value = blueTeamNo;
+        document.getElementById("blue-team-id").value = redTeamNo;
+    });
+});
+//---lose button---
+let loseButtons = document.getElementsByClassName('lose-button');
+for (let i = 0; i <loseButtons.length; i++){
+    loseButtons[i].addEventListener('click', function(event){
+        let clicked_button_id = event.target.id;
+        nodecg.sendMessage('lose_button', clicked_button_id, (err, response) => {
+            if (err) {
+                console.error('エラー:', err);
+            } else{
+                // レスポンスを処理（例：画面に表示）
+                document.getElementById('response').textContent = response;
+            }
+        });
+    });
+};
+
+//---auto input---
+document.getElementById('auto-input').addEventListener('submit', function(event) {
+        event.preventDefault(); // フォームのデフォルトの送信を防止
+
+        //Get input id
+        const red_team_id = document.getElementById('red-team-id').value;
+        const blue_team_id = document.getElementById('blue-team-id').value;
+
+        nodecg.sendMessage('search_team_wakodo', { red_team_id, blue_team_id}, (err, response) => {
+            if (err) {
+                console.error('エラー:', err);
+            } else{
+                // レスポンスを処理（例：画面に表示）
+                document.getElementById('response').textContent = response;
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

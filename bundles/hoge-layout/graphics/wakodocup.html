@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/style_wakodo.css" />
+  </head>
+  <body>
+    <div class="image-container">
+      <img src="./images/wakodo/ingameNotext.png">
+      <img id="red-l" src="./images/wakodo/Loser_left_Top.png" class="overlay-image red-l"/>
+      <img id="red-c" src="./images/wakodo/Loser_left_Under.png" class="overlay-image red-c"/>
+      <img id="blue-l" src="./images/wakodo/Loser_right_Top.png" class="overlay-image blue-l"/>
+      <img id="blue-c" src="./images/wakodo/Loser_right_Under.png" class="overlay-image blue-c"/>
+    </div>
+      
+    <div class="text-overlay">
+      <div class="team-name red-team" id="red-team">Red Team</div>
+      <div class="team-name blue-team" id="blue-team">Blue Team</div>
+      <div class="player player1" id="player1">player1</div>
+      <div class="player player2" id="player2">player2</div>
+      <div class="player player4" id="player4">player4</div>
+      <div class="player player5" id="player5">player5</div>
+      <div class="character character1" id="character1">character1</div>
+      <div class="character character2" id="character2">character2</div>
+      <div class="character character4" id="character4">character4</div>
+      <div class="character character5" id="character5">character5</div>
+    </div>
+    
+    <script type="text/javascript">
+      //--- Change Player & Team Name ---
+      nodecg.Replicant("red-team").on("change", (newValue, oldValue) => {
+        document.getElementById("red-team").innerText = newValue;
+      //--- Fade in Player & Team Name ---
+        let texts = document.getElementsByClassName("text-overlay");
+        for (let i = 0; i < texts.length; i++) {
+          if(texts[i].classList.contains('visible-text')){
+            texts[i].classList.remove('visible-text');
+          }
+        }
+      });
+      nodecg.Replicant("blue-team").on("change", (newValue, oldValue) => {
+        document.getElementById("blue-team").innerText = newValue;
+      });
+      nodecg.Replicant("player1").on("change", (newValue, oldValue) => {
+        document.getElementById("player1").innerText = newValue;
+      });
+      nodecg.Replicant("player2").on("change", (newValue, oldValue) => {
+        document.getElementById("player2").innerText = newValue;
+      });
+      nodecg.Replicant("player4").on("change", (newValue, oldValue) => {
+        document.getElementById("player4").innerText = newValue;
+      });
+      nodecg.Replicant("player5").on("change", (newValue, oldValue) => {
+        document.getElementById("player5").innerText = newValue;
+      });
+      nodecg.Replicant("character1").on("change", (newValue, oldValue) => {
+        document.getElementById("character1").innerText = newValue;
+      });
+      nodecg.Replicant("character2").on("change", (newValue, oldValue) => {
+        document.getElementById("character2").innerText = newValue;
+      });
+      nodecg.Replicant("character4").on("change", (newValue, oldValue) => {
+        document.getElementById("character4").innerText = newValue;
+      });
+      nodecg.Replicant("character5").on("change", (newValue, oldValue) => {
+        document.getElementById("character5").innerText = newValue;
+      });
+
+      //--- apply black---
+      nodecg.Replicant("b-red-l").on("change", (newValue, oldValue) => {
+        let element = document.getElementById("red-l");
+        fade_in_out(element);
+      });
+      nodecg.Replicant("b-red-c").on("change", (newValue, oldValue) => {
+        let element = document.getElementById("red-c");
+        fade_in_out(element);
+      });
+      nodecg.Replicant("b-blue-l").on("change", (newValue, oldValue) => {
+        let element = document.getElementById("blue-l");
+        fade_in_out(element);
+      });
+      nodecg.Replicant("b-blue-c").on("change", (newValue, oldValue) => {
+        let element = document.getElementById("blue-c");
+        fade_in_out(element);
+      });
+
+      //---reset---
+      nodecg.Replicant("b-reset").on("change", (newValue, oldValue) => {
+        //--- Fade out lose cover ---
+        let elements = document.getElementsByClassName("overlay-image");
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].classList.add('visible');
+        }
+        //--- Fade out Player & Team Name ---
+        let texts = document.getElementsByClassName("text-overlay");
+        for (let i = 0; i < texts.length; i++) {
+          if(!texts[i].classList.contains('visible-text')){
+            texts[i].classList.add('visible-text');
+          }
+        }
+      });
+
+      //---fade in <--> out function---
+      function fade_in_out(lost_player){
+        if(lost_player.classList.contains('visible')){
+          lost_player.classList.remove('visible');
+        }else{
+          lost_player.classList.add('visible');
+        }
+      }
+
+    </script>
+  </body>
+</html>

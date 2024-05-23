@@ -18,11 +18,28 @@
         "width": 5,
         "file": "manual_input.html",
         "workspace": "workspace"
+      },
+      {
+        "name": "wakodo",
+        "title": "若人杯",
+        "width": 5,
+        "file": "wakodo_input.html",
+        "workspace": "workspace"
       }
     ],
     "graphics": [
       {
         "file": "beastcup3on3.html",
+        "width": "1920",
+        "height": "1080"
+      },
+      {
+        "file": "wakodocup.html",
+        "width": "1920",
+        "height": "1080"
+      },
+      {
+        "file": "wakodocup_comment.html",
         "width": "1920",
         "height": "1080"
       }

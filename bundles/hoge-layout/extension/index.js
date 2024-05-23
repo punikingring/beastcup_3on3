@@ -1,10 +1,14 @@
+const { node } = require("webpack");
+
 //index.js 以外のjsファイル(関数)を読み込む
 module.exports = function (nodecg) {
     const lose_buttonModule = require("./lose_button");
     const search_teamModule = require("./search_team");
+    const search_teamModule_wakodo = require("./search_team_wakodo");
 
     lose_buttonModule.apply_blackfunction(nodecg);
     search_teamModule.serach_teamfunction(nodecg);
+    search_teamModule_wakodo.serach_teamfunction(nodecg);
 };
 
 console.log("js!");
