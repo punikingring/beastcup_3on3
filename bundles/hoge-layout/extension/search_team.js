@@ -21,7 +21,7 @@ module.exports.serach_teamfunction = function (nodecg) {
         
         //--- csv file path ---
         //☆------------------------☆　入力箇所　☆------------------------☆
-        fs.createReadStream("C:\\Users\\R.K\\OneDrive\\デスクトップ\\js tutorial\\nodeCG_tutorial\\bundles\\hoge-layout\\shared\\BC3on3_DB.csv")
+        fs.createReadStream("C:\\Users\\R.K\\OneDrive\\デスクトップ\\js tutorial\\nodeCG_tutorial\\bundles\\hoge-layout\\shared\\BeastCup 3on3_250322.csv")
         .pipe(csv())
         .on('data', (data) => results.push(data))
         .on('end', () => {

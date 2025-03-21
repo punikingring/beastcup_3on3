@@ -26,6 +26,7 @@
     <form onsubmit="return updateTelop_manual();">
         Red
         <input type="text" id="red-team"></input>
+        <input type="number" id="red-team-score"></input>
         <br>
         1 <input type="text" id="player3"></input>
         2 <input type="text" id="player2"></input>
@@ -33,6 +34,7 @@
         <br>
         Blue
         <input type="text" id="blue-team"></input>
+        <input type="number" id="blue-team-score"></input>
         <br>
         1 <input type="text" id="player4"></input>
         2 <input type="text" id="player5"></input>
@@ -100,6 +102,8 @@ document.getElementById('auto-input').addEventListener('submit', function(event)
 // Define Replicant
 const red_team_Replicant = nodecg.Replicant("red-team");
 const blue_team_Replicant = nodecg.Replicant("blue-team");
+const red_team_score_Replicant = nodecg.Replicant("red-team-score");
+const blue_team_score_Replicant = nodecg.Replicant("blue-team-score");
 const player_1_Replicant = nodecg.Replicant("player1");
 const player_2_Replicant = nodecg.Replicant("player2");
 const player_3_Replicant = nodecg.Replicant("player3");
@@ -112,6 +116,8 @@ const player_6_Replicant = nodecg.Replicant("player6");
 function updateTelop_manual() {
     const red_team_Value = document.getElementById("red-team").value;
     const blue_team_Value = document.getElementById("blue-team").value;
+    const red_team_score_Value = document.getElementById("red-team-score").value;
+    const blue_team_score_Value = document.getElementById("blue-team-score").value;
     const player_1_Value = document.getElementById("player1").value;
     const player_2_Value = document.getElementById("player2").value;
     const player_3_Value = document.getElementById("player3").value;
@@ -121,6 +127,8 @@ function updateTelop_manual() {
 
     red_team_Replicant.value = red_team_Value;
     blue_team_Replicant.value = blue_team_Value;
+    red_team_score_Replicant.value = red_team_score_Value;
+    blue_team_score_Replicant.value = blue_team_score_Value;
     player_1_Replicant.value = player_1_Value;
     player_2_Replicant.value = player_2_Value;
     player_3_Replicant.value = player_3_Value;
