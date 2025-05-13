@@ -2,6 +2,7 @@ module.exports.serach_teamfunction = function (nodecg) {
     nodecg.listenFor('search_team_wakodo', 'hoge-layout', (data, callback) => {
         const { red_team_id, blue_team_id} = data;
  
+        // 元のReplicant名を維持
         const red_team_Replicant = nodecg.Replicant("red-team");
         const blue_team_Replicant = nodecg.Replicant("blue-team");
         const player_1_Replicant = nodecg.Replicant("player1");
@@ -16,58 +17,139 @@ module.exports.serach_teamfunction = function (nodecg) {
         const player_2_comment_Replicant = nodecg.Replicant("player2_comment");
         const player_4_comment_Replicant = nodecg.Replicant("player4_comment");
         const player_5_comment_Replicant = nodecg.Replicant("player5_comment");
+        const player_1_X_Replicant = nodecg.Replicant("player1_x");
+        const player_2_X_Replicant = nodecg.Replicant("player2_x");
+        const player_4_X_Replicant = nodecg.Replicant("player4_x");
+        const player_5_X_Replicant = nodecg.Replicant("player5_x");
+        const character_1_type_Replicant = nodecg.Replicant("character1_type");
+        const character_2_type_Replicant = nodecg.Replicant("character2_type");
+        const character_4_type_Replicant = nodecg.Replicant("character4_type");
+        const character_5_type_Replicant = nodecg.Replicant("character5_type");
+        // 新しいPro1とPro2のReplicantを追加
+        const player_1_pro_Replicant = nodecg.Replicant("player1_pro");
+        const player_2_pro_Replicant = nodecg.Replicant("player2_pro");
+        const player_4_pro_Replicant = nodecg.Replicant("player4_pro");
+        const player_5_pro_Replicant = nodecg.Replicant("player5_pro");
 
-        //--- csv ---
-        //引数の型を変換
+        //--- csv処理 ---
+        // 引数の型を変換
         const RedTeamValue = String(red_team_id);
         const BlueTeamValue = String(blue_team_id);
         const fs = require('fs');
         const csv = require('csv-parser');
         const results = [];
         
-        //--- csv file path ---
-        //☆------------------------☆　入力箇所　☆------------------------☆
-        fs.createReadStream("C:\\Users\\R.K\\OneDrive\\デスクトップ\\js tutorial\\nodeCG_tutorial\\bundles\\hoge-layout\\shared\\wakodo_actual.csv")
+        // CSV読み込み処理
+        // パスは環境変数や設定ファイルから取得する方が良い
+        const csvPath = "C:\\Users\\R.K\\OneDrive\\デスクトップ\\js tutorial\\nodeCG_tutorial\\bundles\\hoge-layout\\shared\\wakodo_250517.csv";
+        
+        fs.createReadStream(csvPath)
         .pipe(csv())
         .on('data', (data) => results.push(data))
         .on('end', () => {
-            // red team ---
-            const red_team_results = results.find(team => team.No === RedTeamValue);
-            const red_team_name = red_team_results  ? red_team_results.TeamName : null;
-            const red_member1 = red_team_results  ? red_team_results.Member1 : null;
-            const red_member2 = red_team_results  ? red_team_results.Member2 : null;
-            const red_character1 = red_team_results  ? red_team_results.Character1 : null;
-            const red_character2 = red_team_results  ? red_team_results.Character2 : null;
-            const red_comment1 = red_team_results  ? red_team_results.Comment1 : null;
-            const red_comment2 = red_team_results  ? red_team_results.Comment2 : null;
-            // blue team ---
-            const blue_team_results = results.find(team => team.No === BlueTeamValue);
-            const blue_team_name = blue_team_results  ? blue_team_results.TeamName : null;
-            const blue_member1 = blue_team_results  ? blue_team_results.Member1 : null;
-            const blue_member2 = blue_team_results  ? blue_team_results.Member2 : null;
-            const blue_character1 = blue_team_results  ? blue_team_results.Character1 : null;
-            const blue_character2 = blue_team_results  ? blue_team_results.Character2 : null;
-            const blue_comment1 = blue_team_results  ? blue_team_results.Comment1 : null;
-            const blue_comment2 = blue_team_results  ? blue_team_results.Comment2 : null;
+            // エラーハンドリング追加
+            try {
+                // red team ---
+                const red_team_results = results.find(team => team.No === RedTeamValue);
+                
+                if (!red_team_results) {
+                    nodecg.log.warn(`Red team with ID ${RedTeamValue} not found in CSV`);
+                }
+                
+                const red_team_name = red_team_results?.TeamName || "RED TEAM";
+                const red_pro1 = red_team_results?.Pro1 || "";
+                const red_member1 = red_team_results?.Menber1 || "Player 1"; // Menberのタイプミスはそのまま維持
+                const red_character1 = red_team_results?.Character1 || "Character 1";
+                const red_comment1 = red_team_results?.Comment1 || "";
+                const red_X1 = red_team_results?.X1 || "";
+                const red_type1 = red_team_results?.Type1 || "classic";
+                const red_pro2 = red_team_results?.Pro2 || "";
+                const red_member2 = red_team_results?.Menber2 || "Player 2"; // Menberのタイプミスはそのまま維持
+                const red_character2 = red_team_results?.Character2 || "Character 2";
+                const red_comment2 = red_team_results?.Comment2 || "";
+                const red_X2 = red_team_results?.X2 || "";
+                const red_type2 = red_team_results?.Type2 || "classic";
+
+                // blue team ---
+                const blue_team_results = results.find(team => team.No === BlueTeamValue);
+                
+                if (!blue_team_results) {
+                    nodecg.log.warn(`Blue team with ID ${BlueTeamValue} not found in CSV`);
+                }
+                
+                const blue_team_name = blue_team_results?.TeamName || "BLUE TEAM";
+                const blue_pro1 = blue_team_results?.Pro1 || "";
+                const blue_member1 = blue_team_results?.Menber1 || "Player 4"; // Menberのタイプミスはそのまま維持
+                const blue_character1 = blue_team_results?.Character1 || "Character 4";
+                const blue_comment1 = blue_team_results?.Comment1 || "";
+                const blue_X1 = blue_team_results?.X1 || "";
+                const blue_type1 = blue_team_results?.Type1 || "classic";
+                const blue_pro2 = blue_team_results?.Pro2 || "";
+                const blue_member2 = blue_team_results?.Menber2 || "Player 5"; // Menberのタイプミスはそのまま維持
+                const blue_character2 = blue_team_results?.Character2 || "Character 5";
+                const blue_comment2 = blue_team_results?.Comment2 || "";
+                const blue_X2 = blue_team_results?.X2 || "";
+                const blue_type2 = blue_team_results?.Type2 || "classic";
+                
+                // --- Replicantの更新 ---
+                // red team ---
+                red_team_Replicant.value = red_team_name;
+                player_1_pro_Replicant.value = red_pro1;
+                player_1_Replicant.value = red_member1;
+                character_1_Replicant.value = red_character1;
+                player_1_comment_Replicant.value = red_comment1;
+                player_1_X_Replicant.value = red_X1;
+                character_1_type_Replicant.value = red_type1;
+                player_2_pro_Replicant.value = red_pro2;
+                player_2_Replicant.value = red_member2;
+                character_2_Replicant.value = red_character2;
+                player_2_comment_Replicant.value = red_comment2;
+                player_2_X_Replicant.value = red_X2;
+                character_2_type_Replicant.value = red_type2;
+                
+                // blue team ---
+                blue_team_Replicant.value = blue_team_name;       
+                player_4_pro_Replicant.value = blue_pro1;     
+                player_4_Replicant.value = blue_member1;
+                character_4_Replicant.value = blue_character1;
+                player_4_comment_Replicant.value = blue_comment1;
+                player_4_X_Replicant.value = blue_X1;
+                character_4_type_Replicant.value = blue_type1;
+                player_5_pro_Replicant.value = blue_pro2;
+                player_5_Replicant.value = blue_member2;
+                character_5_Replicant.value = blue_character2;
+                player_5_comment_Replicant.value = blue_comment2;
+                player_5_X_Replicant.value = blue_X2;
+                character_5_type_Replicant.value = blue_type2;
+
+                // デバッグログ追加
+                nodecg.log.info("Team data loaded successfully");
+                nodecg.log.debug(`Red team: ${red_team_name}`);
+                nodecg.log.debug(`Red player 1: ${red_pro1} ${red_member1}, Character: ${red_character1}`);
+                nodecg.log.debug(`Red player 2: ${red_pro2} ${red_member2}, Character: ${red_character2}`);
+                nodecg.log.debug(`Blue team: ${blue_team_name}`);
+                nodecg.log.debug(`Blue player 1: ${blue_pro1} ${blue_member1}, Character: ${blue_character1}`);
+                nodecg.log.debug(`Blue player 2: ${blue_pro2} ${blue_member2}, Character: ${blue_character2}`);
+                
+                // コールバック処理（成功）
+                if (typeof callback === 'function') {
+                    callback(null, { success: true });
+                }
+            } catch (error) {
+                nodecg.log.error("Error processing team data:", error);
+                
+                // コールバック処理（失敗）
+                if (typeof callback === 'function') {
+                    callback(error);
+                }
+            }
+        }).on('error', (error) => {
+            nodecg.log.error("Error reading CSV file:", error);
             
-            //---Replicant---
-            // red team ---
-            red_team_Replicant.value = red_team_name;
-            player_1_Replicant.value = red_member1;
-            player_2_Replicant.value = red_member2;
-            character_1_Replicant.value = red_character1;
-            character_2_Replicant.value = red_character2;
-            player_1_comment_Replicant.value = red_comment1;
-            player_2_comment_Replicant.value = red_comment2;
-            // blue team ---
-            blue_team_Replicant.value = blue_team_name;            
-            player_4_Replicant.value = blue_member1;
-            player_5_Replicant.value = blue_member2;
-            character_4_Replicant.value = blue_character1;
-            character_5_Replicant.value = blue_character2;
-            player_4_comment_Replicant.value = blue_comment1;
-            player_5_comment_Replicant.value = blue_comment2;
+            // コールバック処理（失敗）
+            if (typeof callback === 'function') {
+                callback(error);
+            }
         });
     });
 };
-
