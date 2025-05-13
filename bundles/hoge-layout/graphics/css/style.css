@@ -64,11 +64,27 @@
   white-space: nowrap; /* テキストを一行に保つ */
   text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
   position: absolute; /* 絶対位置指定 */
-  top: -5px; 
+  top: -3px; 
 }
 
 #red-team {left: 270px; }
 #blue-team {right: 270px; }
+
+.score {
+  font-size: 28px;
+  font-family: 'otf_heavy', sans-serif;
+  text-align: center;
+  width: 450px; 
+  margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
+  overflow: hidden; /* 余分なテキストを隠す */
+  white-space: nowrap; /* テキストを一行に保つ */
+  text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
+  position: absolute; /* 絶対位置指定 */
+  top: -3px; 
+}
+
+#red-team-score {left: 490px; }
+#blue-team-score {right: 490px; }
 
 /* 全プレイヤー共通のスタイル */
 .player {

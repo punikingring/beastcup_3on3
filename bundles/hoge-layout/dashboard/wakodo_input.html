@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta lang="ja" />
+    <title>manual input</title>
+    <script src="/nodecg-api.min.js"></script>
+    <link rel="stylesheet" href="./style_db.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #1a2634;
+            color: #e0e6ed;
+        }
+        
+        .section {
+            background-color: #233446;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        h3 {
+            margin-top: 0;
+            color: #7ea6d2;
+            border-bottom: 2px solid #34495e;
+            padding-bottom: 10px;
+        }
+        
+        #auto-input {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        select, input[type="text"], input[type="number"] {
+            padding: 8px;
+            border: 1px solid #375172;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 100%;
+            background-color: #192734;
+            color: #e0e6ed;
+        }
+        
+        .team-input {
+            display: flex;
+            grid-column: span 2;
+            gap: 10px;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .team-input label {
+            font-weight: bold;
+            width: 50px;
+        }
+        
+        .SideChange-button {
+            background-color: #375980;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        .SideChange-button:hover {
+            background-color: #4a7cb3;
+        }
+        
+        input[type="submit"] {
+            background-color: #2c5282;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            grid-column: span 2;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: #3a6ea5;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #34495e;
+            margin: 20px 0;
+        }
+        
+        .blackout-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .lose-button {
+            background-color: #38506e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        .lose-button:hover {
+            background-color: #4a7cb3;
+        }
+        
+        #b-reset {
+            grid-column: span 2;
+            background-color: #2c4056;
+        }
+        
+        #b-reset:hover {
+            background-color: #3a5676;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auto Input -->
+    <div class="section">
+        <h3>infomation</h3> 
+        <form id="auto-input">
+            <label for="round-info">ラウンド:</label>
+            <select id="round-info">
+                <option value="Pool">Pool</option>
+                <option value="Winners Top16">Winners Top16</option>
+                <option value="Winners Top8">Winners Top8</option>
+                <option value="Winners Semi Finals">Winners Semi Finals</option>
+                <option value="Winners Finals">Winners Finals</option>
+                <option value="Losers Top8">Losers Top8</option>
+                <option value="Losers Semi Finals">Losers Semi Finals</option>
+                <option value="Losers Finals">Losers Finals</option>
+                <option value="Grand Finals">Grand Finals</option>
+                <option value="Grand Finals Reset">Grand Finals Reset</option>
+            </select>
+            
+            <div class="team-input">
+                <label for="red-team-id">Red:</label>
+                <input type="number" id="red-team-id">
+                
+                <button type="button" class="SideChange-button" id="SideChange">←→</button>
+                
+                <label for="blue-team-id">Blue:</label>
+                <input type="number" id="blue-team-id">
+            </div>
+            
+            <input type="submit" value="Input" />
+        </form>
+    </div>
+    
+    <!-- Manual Input -->
+    <div class="section">
+        <h3>Black Out</h3>
+        <div class="blackout-section">
+            <button class="lose-button" id="b-red-l"></button>
+            <button class="lose-button" id="b-blue-l"></button>
+            <button class="lose-button" id="b-red-c"></button>
+            <button class="lose-button" id="b-blue-c"></button>
+            <button class="lose-button" id="b-reset">Reset</button>
+        </div>
+    </div>
+    <div id="response"></div>
+
+<script type="text/javascript">
+//SendMessage（client <---> server)
+//---side change ---
+document.addEventListener("DOMContentLoaded",function(){
+    let sidechangeButton = document.getElementById("SideChange");
+    sidechangeButton.addEventListener("click", () =>{
+        let redTeamNo = document.getElementById("red-team-id").value;
+        let blueTeamNo = document.getElementById("blue-team-id").value;
+        document.getElementById("red-team-id").value = blueTeamNo;
+        document.getElementById("blue-team-id").value = redTeamNo;
+    });
+});
+//---lose button---
+let loseButtons = document.getElementsByClassName('lose-button');
+for (let i = 0; i <loseButtons.length; i++){
+    loseButtons[i].addEventListener('click', function(event){
+        let clicked_button_id = event.target.id;
+        nodecg.sendMessage('lose_button', clicked_button_id, (err, response) => {
+            if (err) {
+                console.error('エラー:', err);
+            } else{
+                // レスポンスを処理（例：画面に表示）
+                document.getElementById('response').textContent = response;
+            }
+        });
+    });
+};
+
+//---auto input---
+document.getElementById('auto-input').addEventListener('submit', function(event) {
+        event.preventDefault(); // フォームのデフォルトの送信を防止
+
+        //Get input id
+        const red_team_id = document.getElementById('red-team-id').value;
+        const blue_team_id = document.getElementById('blue-team-id').value;
+        const round_info_input = document.getElementById('round-info').value;
+
+        //Round情報の送信
+        nodecg.sendMessage('round_info', {round_info_input}, (err, response) => {
+            if (err) {
+                console.error('エラー:', err);
+            } else{
+                // レスポンスを処理（例：画面に表示）
+                document.getElementById('response').textContent = response;
+            }
+        });
+
+        //チーム番号情報の送信
+        nodecg.sendMessage('search_team_wakodo', { red_team_id, blue_team_id}, (err, response) => {
+            if (err) {
+                console.error('エラー:', err);
+            } else{
+                // レスポンスを処理（例：画面に表示）
+                document.getElementById('response').textContent = response;
+            }
+        });
+    });
+</script>
+</body>
+</html>

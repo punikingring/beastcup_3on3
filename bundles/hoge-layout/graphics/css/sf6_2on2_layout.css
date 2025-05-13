@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+.layout-container {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    background: url('/api/placeholder/1920/1080') center/cover;
+    overflow: hidden;
+}
+
+/* グラフィック装飾エレメント */
+.graphic-element {
+    position: absolute;
+    z-index: 1;
+}
+
+.player-info-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.team-container {
+    width: 45%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+}
+
+.team-left {
+    justify-content: flex-start;
+    padding-left: 30px;
+}
+
+.team-right {
+    justify-content: flex-end;
+    padding-right: 30px;
+}
+
+.team-bg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 85%;
+}
+
+.team-left .team-bg {
+    left: 0;
+    background: linear-gradient(90deg, rgba(240, 80, 20, 0.9) 0%, rgba(240, 80, 20, 0.8) 60%, rgba(240, 80, 20, 0.2) 100%);
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+
+.team-right .team-bg {
+    right: 0;
+    background: linear-gradient(270deg, rgba(255, 200, 0, 0.9) 0%, rgba(255, 200, 0, 0.8) 60%, rgba(255, 200, 0, 0.2) 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.team {
+    display: flex;
+    z-index: 3;
+    height: 180px;
+    margin-bottom: 20px;
+}
+
+.team-left .team {
+    flex-direction: row;
+}
+
+.team-right .team {
+    flex-direction: row-reverse;
+}
+
+.player {
+    display: flex;
+    position: relative;
+    margin: 0 10px;
+}
+
+.team-left .player {
+    flex-direction: row;
+}
+
+.team-right .player {
+    flex-direction: row-reverse;
+}
+
+.character-frame {
+    width: 160px;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.team-left .character-frame {
+    border-left: 4px solid #ff3c00;
+    box-shadow: inset 0 0 15px rgba(255, 60, 0, 0.5);
+}
+
+.team-right .character-frame {
+    border-right: 4px solid #ffd700;
+    box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.character-image {
+    width: 100%; 
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* 2Pサイド（右側）のキャラ画像を反転 */
+.team-right .character-image {
+    transform: scaleX(-1);
+}
+
+.character-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.6));
+}
+
+/* 操作タイプ表示用のボックス */
+.control-type {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 45px;
+    height: 45px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+/* 2Pサイド（右側）の操作タイプボックスの位置調整 */
+.team-right .control-type {
+    left: 10px;
+    right: auto;
+}
+
+.control-type-image {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    filter: brightness(1.2);
+}
+
+.player-info {
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.8);
+    width: 220px;
+    position: relative;
+}
+
+/* チーム左側（1P）の追加視覚要素 */
+.team-left .player-info {
+    border-left: 3px solid #ff3c00;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    align-items: flex-start;
+    padding-left: 20px;
+    padding-right: 30px;
+}
+
+/* チーム右側（2P）の追加視覚要素 */
+.team-right .player-info {
+    border-right: 3px solid #ffd700;
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    align-items: flex-end;
+    padding-right: 20px;
+    padding-left: 30px;
+    text-align: right;
+}
+
+/* プレイヤー情報のスタイリング改善 */
+.player-info-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.team-left .player-info-content {
+    align-items: flex-start;
+}
+
+.team-right .player-info-content {
+    align-items: flex-end;
+}
+
+.player-name-section {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.player-pro {
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+.player-name {
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+.player-social-section {
+    flex: 0.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    margin-top: 0;
+}
+
+.player-x-account {
+    font-size: 18px;
+    opacity: 0.9;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 5px;
+    color: #d9d9d9;
+}
+
+.team-left .player-x-account::before {
+    opacity: 0.7;
+    margin-right: 2px;
+}
+
+.team-right .player-x-account::before {
+    opacity: 0.7;
+    margin-right: 2px;
+}
+
+.player-comment-section {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    margin-top: 5px;
+    /* 高さを自動調整するように変更 */
+    height: auto;
+    min-height: 0;
+}
+
+.player-comment {
+    font-size: 16px;
+    opacity: 0.85;
+    font-style: italic;
+    width: 100%;
+    /* 最大3行まで表示、それ以上は省略 */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+    line-height: 1.5;
+    color: #f0f0f0;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 5px 8px;
+    border-radius: 3px;
+    /* 長文対応のため、動的にサイズ調整 */
+    max-height: 100px;
+    word-break: break-word;
+}
+
+.tournament-info {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 100, 0, 0.8), 0 0 15px rgba(0, 0, 0, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    z-index: 10;
+}
+
+.tournament-info::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,140,0,0) 0%, rgba(255,140,0,0.8) 50%, rgba(255,140,0,0) 100%);
+}
+
+/* チーム名表示 */
+.team-name {
+    position: absolute;
+    bottom: 230px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    z-index: 5;
+    padding: 8px 25px;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+}
+
+.team-left-name {
+    left: 50px;
+    color: #ff3c00;
+    text-shadow: 0 0 10px rgba(255, 60, 0, 0.7);
+    border-left: 4px solid #ff3c00;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    box-shadow: inset 0 0 15px rgba(255, 60, 0, 0.3);
+}
+
+.team-right-name {
+    right: 50px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    border-right: 4px solid #ffd700;
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.3);
+    text-align: right;
+}
+
+/* チーム名に装飾アクセントを追加 */
+.team-left-name::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,60,0,0.8) 0%, rgba(255,60,0,0) 100%);
+}
+
+.team-right-name::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,215,0,0) 0%, rgba(255,215,0,0.8) 100%);
+}
+
+/* ラウンド表示 */
+.round-info {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    padding: 8px 25px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 140, 0, 0.5);
+    border-radius: 3px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    z-index: 5;
+    color: #ffb41e;
+    text-shadow: 0 0 5px rgba(255, 100, 0, 0.7);
+}

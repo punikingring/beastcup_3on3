@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>透過と黒い帯</title>
+    <link rel="stylesheet" href="css/style_wakodo.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    /*---Font Setting---*/
+        @font-face {
+            font-family: 'otf_bold';
+            src: url('../font/A-OTF-SHINGOPRO-BOLD.OTF') format('opentype');
+          }
+          
+          @font-face {
+            font-family: 'otf_heavy';
+            src: url('../font/A-OTF-SHINGOPRO-HEAVY.OTF') format('opentype');
+          }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+        }
+
+        .black-band {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 7%;
+            background-color: rgb(0, 0, 0);
+            opacity: 0.5;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .scrolling-text {
+            display: inline-block;
+            color: white;
+            padding-left: 100%;
+            animation: scroll 30s linear infinite;
+        }
+        #Playercomments div {
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .comment_content{
+            margin-right: 400px;
+
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(10%);
+            }
+            100% {
+                transform: translateX(-70%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="black-band"></div>
+        <div class="player" id="comments">
+            <div class="scrolling-text" id="Playercomments">
+                一言コメント　　　　　
+                <div id="player1"></div>  :  <div class="comment_content" id="id_player1_comment"></div>
+                <div id="player2"></div>  :  <div class="comment_content" id="id_player2_comment"></div>
+                <div id="player4"></div>  :  <div class="comment_content" id="id_player4_comment"></div>
+                <div id="player5"></div>  :  <div class="comment_content" id="id_player5_comment"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        nodecg.Replicant("player1").on("change", (newValue, oldValue) => {
+          document.getElementById("player1").innerText = newValue;
+        });
+        nodecg.Replicant("player2").on("change", (newValue, oldValue) => {
+          document.getElementById("player2").innerText = newValue;
+        });
+        nodecg.Replicant("player4").on("change", (newValue, oldValue) => {
+          document.getElementById("player4").innerText = newValue;
+        });
+        nodecg.Replicant("player5").on("change", (newValue, oldValue) => {
+          document.getElementById("player5").innerText = newValue;
+        });
+        nodecg.Replicant("player1_comment").on("change", (newValue, oldValue) => {
+          document.getElementById("id_player1_comment").innerText = newValue;
+        });
+        nodecg.Replicant("player2_comment").on("change", (newValue, oldValue) => {
+          document.getElementById("id_player2_comment").innerText = newValue;
+        });
+        nodecg.Replicant("player4_comment").on("change", (newValue, oldValue) => {
+          document.getElementById("id_player4_comment").innerText = newValue;
+        });
+        nodecg.Replicant("player5_comment").on("change", (newValue, oldValue) => {
+          document.getElementById("id_player5_comment").innerText = newValue;
+        });
+    </script>
+</body>
+</html>

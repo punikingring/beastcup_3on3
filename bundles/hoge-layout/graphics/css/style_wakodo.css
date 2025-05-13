@@ -1,0 +1,137 @@
+/*---Font Setting---*/
+@font-face {
+    font-family: 'otf_bold';
+    src: url('../font/A-OTF-SHINGOPRO-BOLD.OTF') format('opentype');
+  }
+  
+  @font-face {
+    font-family: 'otf_heavy';
+    src: url('../font/A-OTF-SHINGOPRO-HEAVY.OTF') format('opentype');
+  }
+  
+  /*---Image Setting---*/
+  .image-container {
+      display: inline-block;
+  }
+  
+  .image-container img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+  }
+  
+  .overlay-image {
+    z-index: 1; /* 画像が上に来るようにする */
+    opacity: 1;
+  }
+  
+  /*--- fade out in ---*/
+  .red-l {transition: opacity 1s ease-in-out;}
+  .red-c {transition: opacity 1s ease-in-out;}
+  .blue-l {transition: opacity 1s ease-in-out;}
+  .blue-c {transition: opacity 1s ease-in-out;}
+  
+  .visible {
+    opacity: 0;
+  }
+  
+  /*--- Text Setting ---*/
+  .text-overlay {
+      width: 100%;
+      height: 100%;
+      color: rgb(0, 0, 0); 
+      display: flex;
+      align-items: center; /* 垂直中央揃え */
+      justify-content: center; /* 水平中央揃え */
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+  }
+  .visible-text {
+      opacity: 0;
+  }
+  
+  .team-name {
+    font-size: 22px;
+    font-family: 'otf_heavy', sans-serif;
+    text-align: center;
+    width: 380px; 
+    margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
+    overflow: hidden; /* 余分なテキストを隠す */
+    white-space: nowrap; /* テキストを一行に保つ */
+    text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
+    position: absolute; /* 絶対位置指定 */
+    top: 10px; 
+  }
+  
+  #red-team {left: 245px; }
+  #blue-team {right: 245px; }
+  
+  /* 全プレイヤー共通のスタイル */
+  .player {
+    font-size: 18px; 
+    font-family: 'otf_bold', sans-serif;
+    text-align: center;
+    width: 250px; 
+    margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
+    overflow: hidden; /* 余分なテキストを隠す */
+    white-space: nowrap; /* テキストを一行に保つ */
+    text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
+    position: absolute; /* 絶対位置指定 */
+  }
+  
+  #player1 {
+    left: 25px; 
+    top: 115px; 
+}
+  #player2 {
+    left: 25px; 
+    top: 145px; 
+}
+  #player4 {
+    right: 25px; 
+    top: 115px; 
+}
+  #player5 {
+    right: 25px; 
+    top: 145px; 
+}
+  #comments {
+    color: white;
+    width: 100%;
+    font-size: 35px; 
+    bottom: 7px;
+  }
+  
+
+  /* 全キャラクター共通のスタイル */
+  .character {
+    color: white;
+    font-size: 18px; 
+    font-family: 'otf_bold', sans-serif;
+    text-align: center;
+    width: 250px; 
+    margin: 0 auto; /* 左右のマージンを自動にして中央に配置 */
+    overflow: hidden; /* 余分なテキストを隠す */
+    white-space: nowrap; /* テキストを一行に保つ */
+    text-overflow: ellipsis; /* オーバーフローしたテキストを省略記号で表示 */
+    position: absolute; /* 絶対位置指定 */
+  }
+  
+  #character1 {
+    left: 215px; 
+    top: 115px; 
+}
+  #character2 {
+    left: 215px; 
+    top: 145px; 
+}
+  #character4 {
+    right: 215px; 
+    top: 115px; 
+}
+  #character5 {
+    right: 215px; 
+    top: 145px; 
+}
