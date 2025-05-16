@@ -258,26 +258,42 @@
       // コメント更新用のReplicant
       nodecg.Replicant("player1_comment").on("change", (newValue, oldValue) => {
         const commentElement = document.getElementById("player1_comment");
-        commentElement.innerText = newValue;
-        adjustCommentSize(commentElement);
+        if (commentElement) {
+          // 改行マーカー(\n)をHTMLの<br>タグに変換
+          const formattedComment = newValue.replace(/\\n/g, '<br>');
+          commentElement.innerHTML = formattedComment;
+          adjustCommentSize(commentElement);
+        }
       });
       
       nodecg.Replicant("player2_comment").on("change", (newValue, oldValue) => {
         const commentElement = document.getElementById("player2_comment");
-        commentElement.innerText = newValue;
-        adjustCommentSize(commentElement);
+        if (commentElement) {
+          // 改行マーカー(\n)をHTMLの<br>タグに変換
+          const formattedComment = newValue.replace(/\\n/g, '<br>');
+          commentElement.innerHTML = formattedComment;
+          adjustCommentSize(commentElement);
+        }
       });
       
       nodecg.Replicant("player4_comment").on("change", (newValue, oldValue) => {
         const commentElement = document.getElementById("player4_comment");
-        commentElement.innerText = newValue;
-        adjustCommentSize(commentElement);
+        if (commentElement) {
+          // 改行マーカー(\n)をHTMLの<br>タグに変換
+          const formattedComment = newValue.replace(/\\n/g, '<br>');
+          commentElement.innerHTML = formattedComment;
+          adjustCommentSize(commentElement);
+        }
       });
       
       nodecg.Replicant("player5_comment").on("change", (newValue, oldValue) => {
         const commentElement = document.getElementById("player5_comment");
-        commentElement.innerText = newValue;
-        adjustCommentSize(commentElement);
+        if (commentElement) {
+          // 改行マーカー(\n)をHTMLの<br>タグに変換
+          const formattedComment = newValue.replace(/\\n/g, '<br>');
+          commentElement.innerHTML = formattedComment;
+          adjustCommentSize(commentElement);
+        }
       });
       
       // コメントのサイズを動的に調整する関数
