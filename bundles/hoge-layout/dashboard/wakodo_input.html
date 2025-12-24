@@ -138,12 +138,16 @@
         <form id="auto-input">
             <label for="round-info">ラウンド:</label>
             <select id="round-info">
+                <option value="">---</option>
                 <option value="Pool">Pool</option>
+                <option value="Winners Round">Winners Round</option>
+                <option value="Losers Round">Losers Round</option>
                 <option value="Winners Top16">Winners Top16</option>
+                <option value="Losers Top16">Losers Top16</option>
                 <option value="Winners Top8">Winners Top8</option>
-                <option value="Winners Semi Finals">Winners Semi Finals</option>
-                <option value="Winners Finals">Winners Finals</option>
                 <option value="Losers Top8">Losers Top8</option>
+                <option value="Losers Top6">Losers Top6</option>
+                <option value="Winners Finals">Winners Finals</option>
                 <option value="Losers Semi Finals">Losers Semi Finals</option>
                 <option value="Losers Finals">Losers Finals</option>
                 <option value="Grand Finals">Grand Finals</option>
@@ -161,6 +165,11 @@
             </div>
             
             <input type="submit" value="Input" />
+
+            <select id="streamLink" >
+                <option value="Paradise">Paradise FGC</option>
+                <option value="VGBC">VGBC</option>
+            </select>
         </form>
     </div>
     
@@ -175,7 +184,7 @@
             <button class="lose-button" id="b-reset">Reset</button>
         </div>
     </div>
-    <div id="response"></div>
+    <textarea id="response" readonly style="width: 100%; min-height: 200px; padding: 10px; font-size: 14px; line-height: 1.5;"></textarea>
 
 <script type="text/javascript">
 //SendMessage（client <---> server)
@@ -213,6 +222,7 @@ document.getElementById('auto-input').addEventListener('submit', function(event)
         const red_team_id = document.getElementById('red-team-id').value;
         const blue_team_id = document.getElementById('blue-team-id').value;
         const round_info_input = document.getElementById('round-info').value;
+        const selectedStreamLink = document.getElementById('streamLink').value;
 
         //Round情報の送信
         nodecg.sendMessage('round_info', {round_info_input}, (err, response) => {
@@ -225,13 +235,34 @@ document.getElementById('auto-input').addEventListener('submit', function(event)
         });
 
         //チーム番号情報の送信
-        nodecg.sendMessage('search_team_wakodo', { red_team_id, blue_team_id}, (err, response) => {
+        nodecg.sendMessage('search_team_wakodo', { red_team_id, blue_team_id, streamLink: selectedStreamLink}, (err, response) => {
             if (err) {
                 console.error('エラー:', err);
             } else{
-                // レスポンスを処理（例：画面に表示）
-                document.getElementById('response').textContent = response;
-            }
+        // ラウンド情報を取得
+        const round_info = round_info_input || 'Next Match';
+        
+        // 配信リンク（必要に応じて変更）
+        const stream_link = response.streamLink || 'https://www.youtube.com/@ParadiseFGC'; 
+        
+        // 対戦告知テキストを作成
+const announcement = `----- ${round_info} -----
+
+🔥 ${response.red_team.team_name} vs ${response.blue_team.team_name}
+
+【${response.red_team.team_name}】
+${response.red_team.pro1 ? response.red_team.pro1 + ' | ' : ''}${response.red_team.member1}${response.red_team.x1 ? ' (' + response.red_team.x1 + ')' : ''} - ${response.red_team.character1}
+${response.red_team.pro2 ? response.red_team.pro2 + ' | ' : ''}${response.red_team.member2}${response.red_team.x2 ? ' (' + response.red_team.x2 + ')' : ''} - ${response.red_team.character2}
+
+【${response.blue_team.team_name}】
+${response.blue_team.pro1 ? response.blue_team.pro1 + ' | ' : ''}${response.blue_team.member1}${response.blue_team.x1 ? ' (' + response.blue_team.x1 + ')' : ''} - ${response.blue_team.character1}
+${response.blue_team.pro2 ? response.blue_team.pro2 + ' | ' : ''}${response.blue_team.member2}${response.blue_team.x2 ? ' (' + response.blue_team.x2 + ')' : ''} - ${response.blue_team.character2}
+
+配信はこちら👉 ${stream_link}`;
+                    
+        // responseエレメントに表示
+        document.getElementById('response').value = announcement;
+    }
         });
     });
 </script>

@@ -13,7 +13,7 @@
     <div class="graphic-element bottom-right"></div>
     
     <!-- Tournament Info -->
-    <div class="tournament-info">第七回 若人杯 - WAKOUDO CUP</div>
+    <div class="tournament-info">第八回 若人杯 - WAKOUDO CUP</div>
     
     <!-- Round Info -->
     <div class="round-info" id="round-info">GRAND FINALS</div>
@@ -412,6 +412,7 @@
       });
 
       // キャラクター名/画像更新用のReplicant
+      // 1P
       nodecg.Replicant("character1").on("change", (newValue, oldValue) => {
         if(newValue) {
           // 日本語から英語への変換
@@ -432,6 +433,7 @@
         }
       });
 
+      // 2P
       nodecg.Replicant("character2").on("change", (newValue, oldValue) => {
         if(newValue) {
           // 日本語から英語への変換
@@ -452,6 +454,7 @@
         }
       });
 
+      // 3P
       nodecg.Replicant("character4").on("change", (newValue, oldValue) => {
         if(newValue) {
           // 日本語から英語への変換
@@ -472,6 +475,7 @@
         }
       });
 
+      // 4P
       nodecg.Replicant("character5").on("change", (newValue, oldValue) => {
         if(newValue) {
           // 日本語から英語への変換
@@ -491,6 +495,73 @@
           typeImgElement.style.opacity = "1";
         }
       });
+
+
+      // キャラクター名/画像 敗退時の黒塗り更新用のReplicant --- apply black---
+      // 1P
+      nodecg.Replicant("b-red-l").on("change", (newValue, oldValue) => {
+        const charImgElement = document.getElementById("character1_img");
+        if (charImgElement) {
+          fade_in_out(charImgElement);
+        }
+        
+        const typeImgElement = document.getElementById("character1_type");
+        if (typeImgElement) {
+          typeImgElement.style.filter = 'brightness(0.4)';
+        }
+      });
+      // 2P
+      nodecg.Replicant("b-red-c").on("change", (newValue, oldValue) => {
+        const charImgElement = document.getElementById("character2_img");
+        if (charImgElement) {
+          fade_in_out(charImgElement);
+        }
+        
+        const typeImgElement = document.getElementById("character2_type");
+        if (typeImgElement) {
+          fade_in_out(typeImgElement);
+        }
+      });
+      // 3P
+      nodecg.Replicant("b-blue-l").on("change", (newValue, oldValue) => {
+        const charImgElement = document.getElementById("character4_img");
+        if (charImgElement) {
+          fade_in_out(charImgElement);
+        }
+        
+        const typeImgElement = document.getElementById("character4_type");
+        if (typeImgElement) {
+          fade_in_out(typeImgElement);
+        }
+      });
+      // 4P
+      nodecg.Replicant("b-blue-c").on("change", (newValue, oldValue) => {
+        const charImgElement = document.getElementById("character5_img");
+        if (charImgElement) {
+          fade_in_out(charImgElement);
+        }
+        
+        const typeImgElement = document.getElementById("character5_type");
+        if (typeImgElement) {
+          fade_in_out(typeImgElement);
+        }
+      });
+      
+      //---fade in <--> out function---
+      function fade_in_out(lost_player){
+        const currentBrightness = window.getComputedStyle(lost_player).filter;
+        
+        // brightnessの値を抽出
+        const brightnessMatch = currentBrightness.match(/brightness\(([\d.]+)\)/);
+        const brightnessValue = brightnessMatch ? parseFloat(brightnessMatch[1]) : 1;
+        
+        if(brightnessValue >= 1){
+          lost_player.style.filter = 'brightness(0.4)';
+        } else {
+          lost_player.style.filter = 'brightness(1)';
+        }
+      }
+
 
       // 日本語から英語へのキャラクター名変換関数
       function translateCharacterName(japaneseName) {
@@ -519,6 +590,9 @@
           "テリー": "terry",
           "ダルシム": "dhalsim",
           "マノン": "manon",
+          "C.ヴァイパー": "cviper",
+          "サガット": "sagat",
+          "エレナ": "elena",
           "リリー": "lily"
         };
         
@@ -617,6 +691,7 @@
             if (element) {
               // スタイルを使って透明に
               element.style.opacity = "0";
+              element.style.filter = 'brightness(1)';
             }
           });
           
@@ -631,6 +706,7 @@
           typeImgElements.forEach(element => {
             if (element) {
               element.style.opacity = "0";
+              element.style.filter = 'brightness(1)';
             }
           });
         /*}*/
