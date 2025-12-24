@@ -1,7 +1,7 @@
-module.exports.serach_teamfunction = function (nodecg) {
+module.exports.serach_teamfunction = function (nodecg, config) {
     nodecg.listenFor('search_team_wakodo', 'hoge-layout', (data, callback) => {
-        const { red_team_id, blue_team_id} = data;
- 
+        const { red_team_id, blue_team_id, streamLink} = data;
+
         // 元のReplicant名を維持
         const red_team_Replicant = nodecg.Replicant("red-team");
         const blue_team_Replicant = nodecg.Replicant("blue-team");
@@ -40,8 +40,19 @@ module.exports.serach_teamfunction = function (nodecg) {
         const results = [];
         
         // CSV読み込み処理
-        // パスは環境変数や設定ファイルから取得する方が良い
-        const csvPath = "C:\\Users\\R.K\\OneDrive\\デスクトップ\\js tutorial\\nodeCG_tutorial\\bundles\\hoge-layout\\shared\\wakodo_250517.csv";
+        const path = require('path');
+        const csvPath = config.csvPath;
+
+        //配信先の読み込み
+        let stream_Link;
+        switch (streamLink) {
+            case 'Paradise':
+                stream_Link = config.streamLink;
+                break;
+            case 'VGBC':
+                stream_Link = config.streamLinksub;
+                break;
+        };
         
         fs.createReadStream(csvPath)
         .pipe(csv())
@@ -121,6 +132,7 @@ module.exports.serach_teamfunction = function (nodecg) {
                 player_5_comment_Replicant.value = blue_comment2;
                 player_5_X_Replicant.value = blue_X2;
                 character_5_type_Replicant.value = blue_type2;
+                
 
                 // デバッグログ追加
                 nodecg.log.info("Team data loaded successfully");
@@ -133,7 +145,40 @@ module.exports.serach_teamfunction = function (nodecg) {
                 
                 // コールバック処理（成功）
                 if (typeof callback === 'function') {
-                    callback(null, { success: true });
+                    callback(null, { 
+                        success: true,
+                        streamLink: stream_Link,
+                        red_team: {
+                            team_name: red_team_name,
+                            pro1: red_pro1,
+                            member1: red_member1,
+                            character1: red_character1,
+                            comment1: red_comment1,
+                            x1: red_X1,
+                            type1: red_type1,
+                            pro2: red_pro2,
+                            member2: red_member2,
+                            character2: red_character2,
+                            comment2: red_comment2,
+                            x2: red_X2,
+                            type2: red_type2
+                        },
+                        blue_team: {
+                            team_name: blue_team_name,
+                            pro1: blue_pro1,
+                            member1: blue_member1,
+                            character1: blue_character1,
+                            comment1: blue_comment1,
+                            x1: blue_X1,
+                            type1: blue_type1,
+                            pro2: blue_pro2,
+                            member2: blue_member2,
+                            character2: blue_character2,
+                            comment2: blue_comment2,
+                            x2: blue_X2,
+                            type2: blue_type2
+                        }
+                    });
                 }
             } catch (error) {
                 nodecg.log.error("Error processing team data:", error);

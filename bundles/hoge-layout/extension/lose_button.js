@@ -1,5 +1,5 @@
 /*☆*/
-module.exports.apply_blackfunction = function (nodecg) {
+module.exports.apply_blackfunction = function (nodecg, config) {
     nodecg.listenFor('lose_button', 'hoge-layout', (data, callback) => {
         const buttonId = data;
         switch (buttonId) {

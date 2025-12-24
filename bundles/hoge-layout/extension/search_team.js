@@ -1,4 +1,4 @@
-module.exports.serach_teamfunction = function (nodecg) {
+module.exports.serach_teamfunction = function (nodecg, config) {
     nodecg.listenFor('search_team', 'hoge-layout', (data, callback) => {
         const { red_team_id, blue_team_id} = data;
  
