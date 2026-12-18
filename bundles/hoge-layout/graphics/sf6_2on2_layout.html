@@ -456,6 +456,11 @@
         if (!state.name) return;
         const englishName = translateCharacterName(state.name);
         const img = document.getElementById(slot + "_img");
+        if (!OUTFIT_MAX[englishName]) {
+          // 未知のキャラ名（未入力の代替文字列など）は壊れた画像を出さずに隠す
+          img.style.opacity = "0";
+          return;
+        }
         const suffix = outfitSuffix(englishName, state.outfit);
         // 画像が無い組み合わせはoutfit_1にフォールバック
         img.onerror = () => {
