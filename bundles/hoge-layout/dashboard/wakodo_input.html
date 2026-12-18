@@ -1,270 +1,562 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-    <meta charset="UTF-8" />
-    <meta lang="ja" />
-    <title>manual input</title>
-    <script src="/nodecg-api.min.js"></script>
-    <link rel="stylesheet" href="./style_db.css" />
-    <style>
+<meta charset="UTF-8" />
+<title>若人杯 ダッシュボード</title>
+<script src="/nodecg-api.min.js"></script>
+<style>
+        :root {
+            --bg: #0f1420;
+            --card: #1a2233;
+            --card-border: #2b3852;
+            --text: #e8edf5;
+            --muted: #9fb0c9;
+            --red: #e5484d;
+            --blue: #3e8ef7;
+            --accent: #f5b83d;
+            --input-bg: #101827;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 800px;
+            font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+            max-width: 860px;
             margin: 0 auto;
-            padding: 20px;
-            background-color: #1a2634;
-            color: #e0e6ed;
+            padding: 12px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.5;
         }
-        
+        h2 { font-size: 17px; margin: 0 0 10px; letter-spacing: .04em; }
         .section {
-            background-color: #233446;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .section > h3 {
+            margin: 0 0 10px;
+            font-size: 13px;
+            letter-spacing: .12em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        label { font-weight: 600; }
+        select, input[type="number"] {
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid var(--card-border);
             border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        }
-        
-        h3 {
-            margin-top: 0;
-            color: #7ea6d2;
-            border-bottom: 2px solid #34495e;
-            padding-bottom: 10px;
-        }
-        
-        #auto-input {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 10px;
-            align-items: center;
-        }
-        
-        select, input[type="text"], input[type="number"] {
-            padding: 8px;
-            border: 1px solid #375172;
-            border-radius: 4px;
-            font-size: 14px;
+            font-size: 15px;
+            background: var(--input-bg);
+            color: var(--text);
             width: 100%;
-            background-color: #192734;
-            color: #e0e6ed;
         }
-        
-        .team-input {
-            display: flex;
-            grid-column: span 2;
-            gap: 10px;
-            align-items: center;
-            margin: 10px 0;
+        select:focus-visible, input:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
-        
-        .team-input label {
-            font-weight: bold;
-            width: 50px;
+        button { cursor: pointer; font-family: inherit; }
+
+        /* --- Match --- */
+        .match-grid { display: flex; flex-direction: column; gap: 10px; }
+        .match-grid .full { width: 100%; }
+        .team-row { display: flex; gap: 10px; align-items: stretch; }
+        .team-row .team-box { flex: 1 1 0; min-width: 0; }
+        .team-row .swap-wrap { display: flex; align-items: center; }
+        .team-box {
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--card-border);
         }
-        
+        .team-box.red { border-top: 4px solid var(--red); }
+        .team-box.blue { border-top: 4px solid var(--blue); }
+        .team-box label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            letter-spacing: .08em;
+        }
+        .team-box.red label { color: #ff8589; }
+        .team-box.blue label { color: #8fc1ff; }
+        .team-box input[type="number"] {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            min-height: 48px;
+        }
         .SideChange-button {
-            background-color: #375980;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 8px 12px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.2s;
+            min-width: 52px;
+            min-height: 52px;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+            background: #232f47;
+            color: var(--text);
+            font-size: 18px;
+            transition: background .15s;
         }
-        
-        .SideChange-button:hover {
-            background-color: #4a7cb3;
-        }
-        
+        .SideChange-button:hover { background: #2d3d5c; }
         input[type="submit"] {
-            background-color: #2c5282;
-            color: white;
+            width: 100%;
+            min-height: 50px;
             border: none;
-            border-radius: 4px;
-            padding: 10px 15px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #1a1405;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: .1em;
             cursor: pointer;
-            font-size: 16px;
-            grid-column: span 2;
-            margin-top: 10px;
-            transition: background-color 0.2s;
+            transition: filter .15s;
         }
-        
-        input[type="submit"]:hover {
-            background-color: #3a6ea5;
+        input[type="submit"]:hover { filter: brightness(1.08); }
+        input[type="submit"]:active { filter: brightness(.95); }
+        #status {
+            min-height: 1.5em;
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
         }
-        
-        hr {
-            border: none;
-            border-top: 1px solid #34495e;
-            margin: 20px 0;
+        #status.ok { color: #7ee2a0; }
+        #status.error { color: #ff8589; }
+
+        /* --- Player control --- */
+        .side-card {
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
         }
-        
-        .blackout-section {
+        .side-card.red { border-left: 5px solid var(--red); }
+        .side-card.blue { border-left: 5px solid var(--blue); }
+        .side-card > h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: .06em; }
+        .side-card.red > h4 { color: #ff8589; }
+        .side-card.blue > h4 { color: #8fc1ff; }
+        .player-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            grid-template-columns: 110px 1.2fr 1fr .9fr;
+            gap: 8px;
+            align-items: center;
+            margin: 8px 0;
         }
-        
-        .lose-button {
-            background-color: #38506e;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 10px;
-            margin: 5px;
-            cursor: pointer;
+        .player-row .pname {
+            font-weight: 600;
             font-size: 14px;
-            transition: background-color 0.2s;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
-        
-        .lose-button:hover {
-            background-color: #4a7cb3;
+        .player-row .pname small {
+            display: block;
+            color: var(--muted);
+            font-weight: 400;
+            font-size: 11px;
         }
-        
-        #b-reset {
-            grid-column: span 2;
-            background-color: #2c4056;
+
+        /* --- Black Out --- */
+        .blackout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .lose-button {
+            min-height: 46px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: #232f47;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 8px;
+            transition: background .15s, border-color .15s;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
-        
-        #b-reset:hover {
-            background-color: #3a5676;
+        .lose-button:hover { background: #2d3d5c; }
+        .lose-button.red-side { border-left: 5px solid var(--red); }
+        .lose-button.blue-side { border-left: 5px solid var(--blue); }
+        .lose-button.active {
+            background: #11151f;
+            color: var(--muted);
+            border-color: #000;
+            box-shadow: inset 0 0 0 2px #000;
+        }
+        #b-reset { grid-column: span 2; background: #39445c; }
+        #b-reset:hover { background: #46536f; }
+
+        /* --- Announcement --- */
+        #response {
+            width: 100%;
+            min-height: 130px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+        .copy-button {
+            margin-top: 10px;
+            min-height: 44px;
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: #232f47;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            transition: background .15s;
+        }
+        .copy-button:hover { background: #2d3d5c; }
+        details.section > summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            color: var(--muted);
+            text-transform: uppercase;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+        details.section > summary::-webkit-details-marker { display: none; }
+        details.section > summary::before {
+            content: "▸";
+            font-size: 15px;
+            transition: transform .15s;
+        }
+        details.section[open] > summary::before { transform: rotate(90deg); }
+        details.section > summary:hover { color: var(--text); }
+        details.section > summary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        details.section .details-body { margin-top: 10px; }
+        @media (max-width: 560px) {
+            .player-row { grid-template-columns: 1fr 1fr 1fr; }
+            .player-row .pname { grid-column: span 3; }
+            .player-row .pname small { display: inline; margin-right: 6px; }
         }
     </style>
 </head>
 <body>
-    <!-- Auto Input -->
-    <div class="section">
-        <h3>infomation</h3> 
-        <form id="auto-input">
-            <label for="round-info">ラウンド:</label>
-            <select id="round-info">
-                <option value="">---</option>
-                <option value="Pool">Pool</option>
-                <option value="Winners Round">Winners Round</option>
-                <option value="Losers Round">Losers Round</option>
-                <option value="Winners Top16">Winners Top16</option>
-                <option value="Losers Top16">Losers Top16</option>
-                <option value="Winners Top8">Winners Top8</option>
-                <option value="Losers Top8">Losers Top8</option>
-                <option value="Losers Top6">Losers Top6</option>
-                <option value="Winners Finals">Winners Finals</option>
-                <option value="Losers Semi Finals">Losers Semi Finals</option>
-                <option value="Losers Finals">Losers Finals</option>
-                <option value="Grand Finals">Grand Finals</option>
-                <option value="Grand Finals Reset">Grand Finals Reset</option>
-            </select>
-            
-            <div class="team-input">
-                <label for="red-team-id">Red:</label>
-                <input type="number" id="red-team-id">
-                
-                <button type="button" class="SideChange-button" id="SideChange">←→</button>
-                
-                <label for="blue-team-id">Blue:</label>
-                <input type="number" id="blue-team-id">
-            </div>
-            
-            <input type="submit" value="Input" />
+<h2>若人杯 ダッシュボード</h2>
 
-            <select id="streamLink" >
-                <option value="Paradise">Paradise FGC</option>
-                <option value="VGBC">VGBC</option>
-            </select>
-        </form>
-    </div>
-    
-    <!-- Manual Input -->
-    <div class="section">
-        <h3>Black Out</h3>
-        <div class="blackout-section">
-            <button class="lose-button" id="b-red-l"></button>
-            <button class="lose-button" id="b-blue-l"></button>
-            <button class="lose-button" id="b-red-c"></button>
-            <button class="lose-button" id="b-blue-c"></button>
-            <button class="lose-button" id="b-reset">Reset</button>
-        </div>
-    </div>
-    <textarea id="response" readonly style="width: 100%; min-height: 200px; padding: 10px; font-size: 14px; line-height: 1.5;"></textarea>
+<!-- Match -->
+<div class="section">
+<h3>Match</h3>
+<form id="auto-input">
+<div class="match-grid">
+<div class="full">
+<label for="round-info">ラウンド</label>
+<select id="round-info">
+<option value="">---</option>
+<option value="Pool">Pool</option>
+<option value="Winners Round">Winners Round</option>
+<option value="Losers Round">Losers Round</option>
+<option value="Winners Top16">Winners Top16</option>
+<option value="Losers Top16">Losers Top16</option>
+<option value="Winners Top8">Winners Top8</option>
+<option value="Losers Top12">Losers Top12</option>
+<option value="Winners Semi Finals">Winners Semi Finals</option>
+<option value="Losers Top8">Losers Top8</option>
+<option value="Winners Finals">Winners Finals</option>
+<option value="Losers Top6">Losers Top6</option>
+<option value="Losers Semi Finals">Losers Semi Finals</option>
+<option value="Losers Finals">Losers Finals</option>
+<option value="Grand Finals">Grand Finals</option>
+<option value="Grand Finals Reset">Grand Finals Reset</option>
+</select>
+</div>
+<div class="team-row">
+                    <div class="team-box red">
+                        <label for="red-team-id">RED チームNo</label>
+                        <input type="number" id="red-team-id" min="1" inputmode="numeric">
+                    </div>
+                    <div class="swap-wrap">
+                        <button type="button" class="SideChange-button" id="SideChange" title="サイド交代">⇄</button>
+                    </div>
+                    <div class="team-box blue">
+                        <label for="blue-team-id">BLUE チームNo</label>
+                        <input type="number" id="blue-team-id" min="1" inputmode="numeric">
+                    </div>
+                </div>
+<div class="full">
+<input type="submit" value="Input" />
+<div id="status" role="status"></div>
+</div>
+<div class="full">
+<label for="streamLink">配信先</label>
+<select id="streamLink">
+<option value="Paradise">Paradise FGC</option>
+<option value="VGBC">VGBC</option>
+</select>
+</div>
+</div>
+</form>
+</div>
+
+<!-- Character / Outfit Manual Change -->
+<details class="section">
+<summary>キャラ / Outfit 手動変更</summary>
+<div class="details-body">
+<div class="side-card red">
+<h4>RED</h4>
+<div class="player-row">
+<span class="pname"><small>選手1</small><span id="player1-name">-</span></span>
+<select id="character1-char" aria-label="Red選手1 キャラ"></select>
+<select id="character1-outfit" aria-label="Red選手1 Outfit"></select>
+<select id="character1-type" aria-label="Red選手1 操作タイプ"></select>
+</div>
+<div class="player-row">
+<span class="pname"><small>選手2</small><span id="player2-name">-</span></span>
+<select id="character2-char" aria-label="Red選手2 キャラ"></select>
+<select id="character2-outfit" aria-label="Red選手2 Outfit"></select>
+<select id="character2-type" aria-label="Red選手2 操作タイプ"></select>
+</div>
+</div>
+<div class="side-card blue">
+<h4>BLUE</h4>
+<div class="player-row">
+<span class="pname"><small>選手1</small><span id="player4-name">-</span></span>
+<select id="character4-char" aria-label="Blue選手1 キャラ"></select>
+<select id="character4-outfit" aria-label="Blue選手1 Outfit"></select>
+<select id="character4-type" aria-label="Blue選手1 操作タイプ"></select>
+</div>
+<div class="player-row">
+<span class="pname"><small>選手2</small><span id="player5-name">-</span></span>
+<select id="character5-char" aria-label="Blue選手2 キャラ"></select>
+<select id="character5-outfit" aria-label="Blue選手2 Outfit"></select>
+<select id="character5-type" aria-label="Blue選手2 操作タイプ"></select>
+</div>
+</div>
+</div>
+</div>
+</details>
+
+<!-- Black Out -->
+<div class="section">
+<h3>Black Out（敗退選手を暗くする）</h3>
+<div class="blackout-grid">
+<button class="lose-button red-side" id="b-red-l">Red 選手1</button>
+<button class="lose-button blue-side" id="b-blue-l">Blue 選手1</button>
+<button class="lose-button red-side" id="b-red-c">Red 選手2</button>
+<button class="lose-button blue-side" id="b-blue-c">Blue 選手2</button>
+<button class="lose-button" id="b-reset">Reset</button>
+</div>
+</div>
+
+<!-- Announcement -->
+<div class="section">
+<h3>対戦告知テキスト</h3>
+<textarea id="response" readonly></textarea>
+<button type="button" class="copy-button" id="copy-announcement">コピー</button>
+</div>
 
 <script type="text/javascript">
 //SendMessage（client <---> server)
+const statusEl = document.getElementById('status');
+function setStatus(text, kind) {
+statusEl.textContent = text;
+statusEl.className = kind || '';
+}
+
 //---side change ---
 document.addEventListener("DOMContentLoaded",function(){
-    let sidechangeButton = document.getElementById("SideChange");
-    sidechangeButton.addEventListener("click", () =>{
-        let redTeamNo = document.getElementById("red-team-id").value;
-        let blueTeamNo = document.getElementById("blue-team-id").value;
-        document.getElementById("red-team-id").value = blueTeamNo;
-        document.getElementById("blue-team-id").value = redTeamNo;
-    });
+let sidechangeButton = document.getElementById("SideChange");
+sidechangeButton.addEventListener("click", () =>{
+let redTeamNo = document.getElementById("red-team-id").value;
+let blueTeamNo = document.getElementById("blue-team-id").value;
+document.getElementById("red-team-id").value = blueTeamNo;
+document.getElementById("blue-team-id").value = redTeamNo;
 });
+});
+
 //---lose button---
 let loseButtons = document.getElementsByClassName('lose-button');
 for (let i = 0; i <loseButtons.length; i++){
-    loseButtons[i].addEventListener('click', function(event){
-        let clicked_button_id = event.target.id;
-        nodecg.sendMessage('lose_button', clicked_button_id, (err, response) => {
-            if (err) {
-                console.error('エラー:', err);
-            } else{
-                // レスポンスを処理（例：画面に表示）
-                document.getElementById('response').textContent = response;
-            }
-        });
-    });
+loseButtons[i].addEventListener('click', function(event){
+let clicked_button_id = event.currentTarget.id;
+// 押した状態の見た目を切り替える（Resetで全解除）
+if (clicked_button_id === 'b-reset') {
+document.querySelectorAll('.lose-button.active').forEach((b) => b.classList.remove('active'));
+} else {
+event.currentTarget.classList.toggle('active');
+}
+nodecg.sendMessage('lose_button', clicked_button_id, (err, response) => {
+if (err) {
+console.error('エラー:', err);
+setStatus('送信エラー: ' + err.message, 'error');
+}
+});
+});
 };
+
+// BlackOutボタンのラベルに選手名を反映
+const BLACKOUT_LABELS = [
+['b-red-l', 'player1', 'Red 選手1'],
+['b-red-c', 'player2', 'Red 選手2'],
+['b-blue-l', 'player4', 'Blue 選手1'],
+['b-blue-c', 'player5', 'Blue 選手2']
+];
+BLACKOUT_LABELS.forEach(([buttonId, replicantName, fallback]) => {
+nodecg.Replicant(replicantName).on('change', (newValue) => {
+document.getElementById(buttonId).textContent = newValue? `${fallback}：${newValue}`: fallback;
+const nameEl = document.getElementById(replicantName + '-name');
+if (nameEl) nameEl.textContent = newValue || '-';
+});
+});
 
 //---auto input---
 document.getElementById('auto-input').addEventListener('submit', function(event) {
-        event.preventDefault(); // フォームのデフォルトの送信を防止
+event.preventDefault(); // フォームのデフォルトの送信を防止
 
-        //Get input id
-        const red_team_id = document.getElementById('red-team-id').value;
-        const blue_team_id = document.getElementById('blue-team-id').value;
-        const round_info_input = document.getElementById('round-info').value;
-        const selectedStreamLink = document.getElementById('streamLink').value;
+//Get input id
+const red_team_id = document.getElementById('red-team-id').value;
+const blue_team_id = document.getElementById('blue-team-id').value;
+const round_info_input = document.getElementById('round-info').value;
+const selectedStreamLink = document.getElementById('streamLink').value;
 
-        //Round情報の送信
-        nodecg.sendMessage('round_info', {round_info_input}, (err, response) => {
-            if (err) {
-                console.error('エラー:', err);
-            } else{
-                // レスポンスを処理（例：画面に表示）
-                document.getElementById('response').textContent = response;
-            }
-        });
+if (!red_team_id ||!blue_team_id) {
+setStatus('Red / Blue 両方のチームNoを入れてね', 'error');
+return;
+}
+setStatus('読み込み中…', '');
 
-        //チーム番号情報の送信
-        nodecg.sendMessage('search_team_wakodo', { red_team_id, blue_team_id, streamLink: selectedStreamLink}, (err, response) => {
-            if (err) {
-                console.error('エラー:', err);
-            } else{
-        // ラウンド情報を取得
-        const round_info = round_info_input || 'Next Match';
-        
-        // 配信リンク（必要に応じて変更）
-        const stream_link = response.streamLink || 'https://www.youtube.com/@ParadiseFGC'; 
-        
-        // 対戦告知テキストを作成
+//Round情報の送信
+nodecg.sendMessage('round_info', {round_info_input}, (err, response) => {
+if (err) {
+console.error('エラー:', err);
+}
+});
+
+//チーム番号情報の送信
+nodecg.sendMessage('search_team_wakodo', { red_team_id, blue_team_id, streamLink: selectedStreamLink}, (err, response) => {
+if (err) {
+console.error('エラー:', err);
+setStatus('読み込みエラー: ' + err.message, 'error');
+} else{
+// ラウンド情報を取得
+const round_info = round_info_input || 'Next Match';
+
+// 配信リンク（必要に応じて変更）
+const stream_link = response.streamLink || 'https://www.youtube.com/@ParadiseFGC';
+
+// 対戦告知テキストを作成
 const announcement = `----- ${round_info} -----
 
 🔥 ${response.red_team.team_name} vs ${response.blue_team.team_name}
 
-【${response.red_team.team_name}】
-${response.red_team.pro1 ? response.red_team.pro1 + ' | ' : ''}${response.red_team.member1}${response.red_team.x1 ? ' (' + response.red_team.x1 + ')' : ''} - ${response.red_team.character1}
-${response.red_team.pro2 ? response.red_team.pro2 + ' | ' : ''}${response.red_team.member2}${response.red_team.x2 ? ' (' + response.red_team.x2 + ')' : ''} - ${response.red_team.character2}
 
-【${response.blue_team.team_name}】
-${response.blue_team.pro1 ? response.blue_team.pro1 + ' | ' : ''}${response.blue_team.member1}${response.blue_team.x1 ? ' (' + response.blue_team.x1 + ')' : ''} - ${response.blue_team.character1}
-${response.blue_team.pro2 ? response.blue_team.pro2 + ' | ' : ''}${response.blue_team.member2}${response.blue_team.x2 ? ' (' + response.blue_team.x2 + ')' : ''} - ${response.blue_team.character2}
+${response.red_team.pro1? response.red_team.pro1 + ' | ': ''}${response.red_team.member1}${response.red_team.x1? ' (' + response.red_team.x1 + ')': ''} - ${response.red_team.character1}
+${response.red_team.pro2? response.red_team.pro2 + ' | ': ''}${response.red_team.member2}${response.red_team.x2? ' (' + response.red_team.x2 + ')': ''} - ${response.red_team.character2}
+
+
+${response.blue_team.pro1? response.blue_team.pro1 + ' | ': ''}${response.blue_team.member1}${response.blue_team.x1? ' (' + response.blue_team.x1 + ')': ''} - ${response.blue_team.character1}
+${response.blue_team.pro2? response.blue_team.pro2 + ' | ': ''}${response.blue_team.member2}${response.blue_team.x2? ' (' + response.blue_team.x2 + ')': ''} - ${response.blue_team.character2}
 
 配信はこちら👉 ${stream_link}`;
-                    
-        // responseエレメントに表示
-        document.getElementById('response').value = announcement;
-    }
-        });
-    });
+
+// responseエレメントに表示
+document.getElementById('response').value = announcement;
+const missingChars = [
+[response.red_team.team_name, response.red_team.character1],
+[response.red_team.team_name, response.red_team.character2],
+[response.blue_team.team_name, response.blue_team.character1],
+[response.blue_team.team_name, response.blue_team.character2]
+].filter(([, c]) => !c).map(([t]) => t);
+if (missingChars.length) {
+setStatus(`表示中（キャラ未入力あり: ${[...new Set(missingChars)].join('、')}）`, 'error');
+} else {
+setStatus(`${response.red_team.team_name} vs ${response.blue_team.team_name} を表示中`, 'ok');
+}
+// 新しい対戦なのでBlackOutの押下状態を解除
+document.querySelectorAll('.lose-button.active').forEach((b) => b.classList.remove('active'));
+}
+});
+});
+
+//---告知テキストのコピー---
+document.getElementById('copy-announcement').addEventListener('click', async () => {
+const text = document.getElementById('response').value;
+if (!text) return;
+try {
+await navigator.clipboard.writeText(text);
+setStatus('告知テキストをコピーしたよ', 'ok');
+} catch (e) {
+document.getElementById('response').select();
+setStatus('コピーできなかったから、選択した状態にしたよ', 'error');
+}
+});
+
+//---キャラ / Outfit / タイプ手動変更---
+const CHARACTER_NAMES = [
+"リュウ", "ケン", "春麗", "ガイル", "ザンギエフ", "ダルシム", "エドモンド本田", "ブランカ",
+"ジュリ", "ディージェイ", "キャミィ", "リリー", "マノン", "マリーザ", "JP", "キンバリー",
+"ジェイミー", "ルーク", "ラシード", "A.K.I.", "豪鬼", "ベガ", "テリー", "舞",
+"エレナ", "サガット", "C.ヴァイパー", "アレックス", "イングリッド", "ヤスミン", "アルジュン", "エド"
+];
+const OUTFIT_OPTIONS = [
+["outfit_1", "Outfit1"],
+["outfit_2", "Outfit2"],
+["outfit_3", "Outfit3"],
+["outfit_4", "Outfit4"],
+["drivetech", "DriveTechWear"]
+];
+const TYPE_OPTIONS = [
+["C", "クラシック"],
+["M", "モダン"]
+];
+
+function fillSelect(select, options) {
+options.forEach(([value, label]) => {
+const opt = document.createElement("option");
+opt.value = value;
+opt.textContent = label;
+select.appendChild(opt);
+});
+}
+
+["character1", "character2", "character4", "character5"].forEach((slot) => {
+const charSelect = document.getElementById(slot + "-char");
+const outfitSelect = document.getElementById(slot + "-outfit");
+const typeSelect = document.getElementById(slot + "-type");
+fillSelect(charSelect, CHARACTER_NAMES.map((name) => [name, name]));
+fillSelect(outfitSelect, OUTFIT_OPTIONS);
+fillSelect(typeSelect, TYPE_OPTIONS);
+// 初期状態は未選択（先頭のリュウ等が選ばれているように見せない）
+charSelect.selectedIndex = -1;
+outfitSelect.selectedIndex = -1;
+typeSelect.selectedIndex = -1;
+
+const charRep = nodecg.Replicant(slot);
+const outfitRep = nodecg.Replicant(slot + "_outfit");
+const typeRep = nodecg.Replicant(slot + "_type");
+
+// 選択したら即反映
+charSelect.addEventListener("change", () => { charRep.value = charSelect.value;});
+outfitSelect.addEventListener("change", () => { outfitRep.value = outfitSelect.value;});
+typeSelect.addEventListener("change", () => { typeRep.value = typeSelect.value;});
+
+// CSV読込など外部からの変更を選択欄に同期
+// ResetでReplicantが空になったら選択欄も未選択に戻す。
+// 戻さないと、同じキャラ/Outfit/タイプを選び直してもchangeが発火せず表示されない
+charRep.on("change", (newValue) => {
+if (newValue && CHARACTER_NAMES.includes(newValue)) charSelect.value = newValue;
+else if (!newValue) charSelect.selectedIndex = -1;
+});
+outfitRep.on("change", (newValue) => {
+if (newValue) outfitSelect.value = newValue;
+else outfitSelect.selectedIndex = -1;
+});
+typeRep.on("change", (newValue) => {
+if (newValue === "C" || newValue === "M") typeSelect.value = newValue;
+else if (!newValue) typeSelect.selectedIndex = -1;
+});
+});
 </script>
 </body>
 </html>

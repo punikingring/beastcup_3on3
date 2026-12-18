@@ -31,7 +31,7 @@
                 <!-- Player 1 -->
                 <div class="player">
                     <div class="character-frame">
-                        <img src="images\\character\\aki_outfit_1.png" alt="KEN" class="character-image" id="character1_img">
+                        <img src="images\\character\\aki\\aki_outfit_1.png" alt="KEN" class="character-image" id="character1_img">
                         <!-- 操作タイプ表示 -->
                         <div class="control-type">
                             <img src="images\\type\\classic.PNG" alt="C" class="control-type-image" id="character1_type">
@@ -58,7 +58,7 @@
                 <!-- Player 2 -->
                 <div class="player">
                     <div class="character-frame">
-                        <img src="images\\character\\gouki_akuma_outfit_1.png" alt="Akuma" class="character-image" id="character2_img">
+                        <img src="images\\character\\gouki_akuma\\gouki_akuma_outfit_1.png" alt="Akuma" class="character-image" id="character2_img">
                         <!-- 操作タイプ表示 -->
                         <div class="control-type">
                             <img src="images\\type\\classic.PNG" alt="M" class="control-type-image" id="character2_type">
@@ -91,7 +91,7 @@
                 <!-- Player 3 (Player 4 in script) -->
                 <div class="player">
                     <div class="character-frame">
-                        <img src="images\\character\\terry_outfit_1.png" alt="ED" class="character-image" id="character4_img">
+                        <img src="images\\character\\terry\\terry_outfit_1.png" alt="ED" class="character-image" id="character4_img">
                         <!-- 操作タイプ表示 -->
                         <div class="control-type">
                             <img src="images\\type\\classic.PNG" alt="M" class="control-type-image" id="character4_type">
@@ -118,7 +118,7 @@
                 <!-- Player 4 (Player 5 in script) -->
                 <div class="player">
                     <div class="character-frame">
-                        <img src="images\\character\\ryu_outfit_1.png" alt="Juri" class="character-image" id="character5_img">
+                        <img src="images\\character\\ryu\\ryu_outfit_1.png" alt="Juri" class="character-image" id="character5_img">
                         <!-- 操作タイプ表示 -->
                         <div class="control-type">
                             <img src="images\\type\\morden.PNG" alt="C" class="control-type-image" id="character5_type">
@@ -360,21 +360,25 @@
 
       // 操作タイプ更新用のReplicant
       nodecg.Replicant("character1_type").on("change", (newValue, oldValue) => {
+        if (!newValue) return;
         document.getElementById("character1_type").src = "images\\type\\" + newValue + ".PNG";
         document.getElementById("character1_type").alt = newValue;
       });
       
       nodecg.Replicant("character2_type").on("change", (newValue, oldValue) => {
+        if (!newValue) return;
         document.getElementById("character2_type").src = "images\\type\\" + newValue + ".PNG";
         document.getElementById("character2_type").alt = newValue;
       });
       
       nodecg.Replicant("character4_type").on("change", (newValue, oldValue) => {
+        if (!newValue) return;
         document.getElementById("character4_type").src = "images\\type\\" + newValue + ".PNG";
         document.getElementById("character4_type").alt = newValue;
       });
       
       nodecg.Replicant("character5_type").on("change", (newValue, oldValue) => {
+        if (!newValue) return;
         document.getElementById("character5_type").src = "images\\type\\" + newValue + ".PNG";
         document.getElementById("character5_type").alt = newValue;
       });
@@ -392,7 +396,7 @@
         
         charImgElements.forEach(element => {
           if (element) {
-            element.style.transition = "opacity 1s ease-in-out";//フェードの時間を設定
+            element.style.transition = "opacity 1s ease-in-out, filter 1s ease-in-out";//フェードの時間を設定
           }
         });
         
@@ -406,94 +410,93 @@
         
         typeImgElements.forEach(element => {
           if (element) {
-            element.style.transition = "opacity 1s ease-in-out";//フェードの時間を設定
+            element.style.transition = "opacity 1s ease-in-out, filter 1s ease-in-out";//フェードの時間を設定
           }
         });
       });
 
       // キャラクター名/画像更新用のReplicant
-      // 1P
-      nodecg.Replicant("character1").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          // 日本語から英語への変換
-          const englishName = translateCharacterName(newValue);
-          document.getElementById("character1_img").src = "images\\character\\" + englishName + "_outfit_1.png";
-          document.getElementById("character1_img").alt = englishName;
-        }
-        
-        // character1のみのリセット処理
-        const charImgElement = document.getElementById("character1_img");
-        if (charImgElement) {
-          charImgElement.style.opacity = "1";
-        }
-        
-        const typeImgElement = document.getElementById("character1_type");
-        if (typeImgElement) {
-          typeImgElement.style.opacity = "1";
-        }
-      });
+      // キャラごとのOutfit最大番号（最大番号の画像がDriveTechWear）
+      const OUTFIT_MAX = {
+        aki: 5, alex: 4, arjun: 2, blanka: 4, cammy: 5, chunli: 5,
+        cviper: 5, deejay: 5, dhalsim: 4, ed: 5, ehonda: 5, elena: 5,
+        gouki_akuma: 4, guile: 4, ingrid: 4, jamie: 5, jp: 4, juri: 5,
+        ken: 4, kimberly: 5, lily: 5, luke: 5, mai: 4, manon: 5,
+        marisa: 4, rashid: 4, ryu: 4, sagat: 4, terry: 4, vega_mbison: 4,
+        yasmine: 3, zangief: 5
+      };
+      // DriveTechWearを持たないキャラ（最大番号も通常Outfit）
+      const NO_DRIVETECH = { arjun: true };
 
-      // 2P
-      nodecg.Replicant("character2").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          // 日本語から英語への変換
-          const englishName = translateCharacterName(newValue);
-          document.getElementById("character2_img").src = "images\\character\\" + englishName + "_outfit_1.png";
-          document.getElementById("character2_img").alt = englishName;
-        }
-        
-        // character2のみのリセット処理
-        const charImgElement = document.getElementById("character2_img");
-        if (charImgElement) {
-          charImgElement.style.opacity = "1";
-        }
-        
-        const typeImgElement = document.getElementById("character2_type");
-        if (typeImgElement) {
-          typeImgElement.style.opacity = "1";
-        }
-      });
+      // 選手ごとの現在のキャラ/Outfit（outfitは "outfit_1"〜"outfit_4" / "drivetech"）
+      const charState = {
+        character1: { name: null, outfit: "outfit_1" },
+        character2: { name: null, outfit: "outfit_1" },
+        character4: { name: null, outfit: "outfit_1" },
+        character5: { name: null, outfit: "outfit_1" }
+      };
 
-      // 3P
-      nodecg.Replicant("character4").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          // 日本語から英語への変換
-          const englishName = translateCharacterName(newValue);
-          document.getElementById("character4_img").src = "images\\character\\" + englishName + "_outfit_1.png";
-          document.getElementById("character4_img").alt = englishName;
+      // Outfit指定を実際のファイル名サフィックスに変換する
+      function outfitSuffix(englishName, outfit) {
+        const max = OUTFIT_MAX[englishName];
+        if (!max) return "outfit_1";
+        if (outfit === "drivetech") {
+          return NO_DRIVETECH[englishName] ? "outfit_1" : "outfit_" + max;
         }
-        
-        // character4のみのリセット処理
-        const charImgElement = document.getElementById("character4_img");
-        if (charImgElement) {
-          charImgElement.style.opacity = "1";
-        }
-        
-        const typeImgElement = document.getElementById("character4_type");
-        if (typeImgElement) {
-          typeImgElement.style.opacity = "1";
-        }
-      });
+        const m = String(outfit || "").match(/^outfit_([1-9])$/);
+        if (!m) return "outfit_1";
+        const n = Number(m[1]);
+        // 最大番号はDriveTechWearの画像なので、通常Outfit指定としては使わない
+        const limit = NO_DRIVETECH[englishName] ? max : max - 1;
+        return (n >= 1 && n <= limit) ? "outfit_" + n : "outfit_1";
+      }
 
-      // 4P
-      nodecg.Replicant("character5").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          // 日本語から英語への変換
-          const englishName = translateCharacterName(newValue);
-          document.getElementById("character5_img").src = "images\\character\\" + englishName + "_outfit_1.png";
-          document.getElementById("character5_img").alt = englishName;
-        }
-        
-        // character5のみのリセット処理
-        const charImgElement = document.getElementById("character5_img");
-        if (charImgElement) {
-          charImgElement.style.opacity = "1";
-        }
-        
-        const typeImgElement = document.getElementById("character5_type");
-        if (typeImgElement) {
-          typeImgElement.style.opacity = "1";
-        }
+      function updateCharacterImage(slot) {
+        const state = charState[slot];
+        if (!state.name) return;
+        const englishName = translateCharacterName(state.name);
+        const img = document.getElementById(slot + "_img");
+        const suffix = outfitSuffix(englishName, state.outfit);
+        // 画像が無い組み合わせはoutfit_1にフォールバック
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = "images\\character\\" + englishName + "\\" + englishName + "_outfit_1.png";
+        };
+        img.src = "images\\character\\" + englishName + "\\" + englishName + "_" + suffix + ".png";
+        img.alt = englishName;
+      }
+
+      ["character1", "character2", "character4", "character5"].forEach((slot) => {
+        nodecg.Replicant(slot).on("change", (newValue, oldValue) => {
+          if (!newValue) {
+            // キャラ未入力のチームは壊れた画像アイコンを出さずに隠す
+            charState[slot].name = null;
+            const emptyImg = document.getElementById(slot + "_img");
+            if (emptyImg) emptyImg.style.opacity = "0";
+          }
+          if (newValue) {
+            charState[slot].name = newValue;
+            updateCharacterImage(slot);
+            // 黒塗り（敗退表示）のリセット
+            const charImgElement = document.getElementById(slot + "_img");
+            if (charImgElement) {
+              charImgElement.style.opacity = "1";
+              charImgElement.style.filter = 'brightness(1)';
+            }
+            const typeImgElement = document.getElementById(slot + "_type");
+            if (typeImgElement) {
+              typeImgElement.style.opacity = "1";
+              typeImgElement.style.filter = 'brightness(1)';
+            }
+          }
+        });
+
+        nodecg.Replicant(slot + "_outfit").on("change", (newValue, oldValue) => {
+          if (newValue) {
+            charState[slot].outfit = newValue;
+            updateCharacterImage(slot);
+          }
+        });
       });
 
 
@@ -507,7 +510,7 @@
         
         const typeImgElement = document.getElementById("character1_type");
         if (typeImgElement) {
-          typeImgElement.style.filter = 'brightness(0.4)';
+          fade_in_out(typeImgElement);
         }
       });
       // 2P
@@ -593,61 +596,38 @@
           "C.ヴァイパー": "cviper",
           "サガット": "sagat",
           "エレナ": "elena",
-          "リリー": "lily"
+          "リリー": "lily",
+          "アレックス": "alex",
+          "イングリッド": "ingrid",
+          "アルジュン": "arjun",
+          "ヤスミン": "yasmine"
         };
         
         return nameMap[japaneseName] || japaneseName; // マップに存在しない場合は元の名前を返す
       }
       
-      // コスチューム変更用のReplicant - 追加（outfit_1, outfit_2, outfit_3などに対応）
-      nodecg.Replicant("character1_outfit").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          let imgElement = document.getElementById("character1_img");
-          let currentSrc = imgElement.src;
-          // 現在のキャラクター名を取得
-          let charNameMatch = currentSrc.match(/([^\\]+)_outfit_\d+\.png$/);
-          if(charNameMatch && charNameMatch[1]) {
-            imgElement.src = "images\\character\\" + charNameMatch[1] + "_" + newValue + ".png";
-          }
-        }
-      });
-      
-      nodecg.Replicant("character2_outfit").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          let imgElement = document.getElementById("character2_img");
-          let currentSrc = imgElement.src;
-          let charNameMatch = currentSrc.match(/([^\\]+)_outfit_\d+\.png$/);
-          if(charNameMatch && charNameMatch[1]) {
-            imgElement.src = "images\\character\\" + charNameMatch[1] + "_" + newValue + ".png";
-          }
-        }
-      });
-      
-      nodecg.Replicant("character4_outfit").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          let imgElement = document.getElementById("character4_img");
-          let currentSrc = imgElement.src;
-          let charNameMatch = currentSrc.match(/([^\\]+)_outfit_\d+\.png$/);
-          if(charNameMatch && charNameMatch[1]) {
-            imgElement.src = "images\\character\\" + charNameMatch[1] + "_" + newValue + ".png";
-          }
-        }
-      });
-      
-      nodecg.Replicant("character5_outfit").on("change", (newValue, oldValue) => {
-        if(newValue) {
-          let imgElement = document.getElementById("character5_img");
-          let currentSrc = imgElement.src;
-          let charNameMatch = currentSrc.match(/([^\\]+)_outfit_\d+\.png$/);
-          if(charNameMatch && charNameMatch[1]) {
-            imgElement.src = "images\\character\\" + charNameMatch[1] + "_" + newValue + ".png";
-          }
-        }
-      });
+      // Outfit変更は上の統合ハンドラ（characterN_outfit）で処理する
 
       // Reset 機能の追加
       nodecg.Replicant("b-reset").on("change", (newValue, oldValue) => {
         /*if (newValue === true) {*/
+          // Replicant側も空にする（同じチーム番号を再Inputしたときに
+          // 値が変わらずchangeが発火しない問題への対策）
+          [
+            "red-team", "blue-team", "round-info",
+            "player1", "player2", "player4", "player5",
+            "player1_pro", "player2_pro", "player4_pro", "player5_pro",
+            "player1_x", "player2_x", "player4_x", "player5_x",
+            "player1_comment", "player2_comment", "player4_comment", "player5_comment",
+            "character1", "character2", "character4", "character5",
+            "character1_outfit", "character2_outfit", "character4_outfit", "character5_outfit",
+            "character1_type", "character2_type", "character4_type", "character5_type"
+          ].forEach((name) => { nodecg.Replicant(name).value = ""; });
+          ["character1", "character2", "character4", "character5"].forEach((slot) => {
+            charState[slot].name = null;
+            charState[slot].outfit = "outfit_1";
+          });
+
           // チーム名をリセット
           document.getElementById("red-team").innerText = "";
           document.getElementById("blue-team").innerText = "";
